@@ -231,12 +231,25 @@ PAGE = """<!doctype html>
 <style>
 {slide_list_css}
 </style>
+<style>
+{layouts_css}
+</style>
+<style>
+{hud_css}
+</style>
 </head>
 <body>
 <div class="reveal">
 <div class="slides">
 {slides}
 </div>
+</div>
+<div class="deck-hud" aria-hidden="true">
+  <span class="h"><span class="k">Space</span>next</span>
+  <span class="h"><span class="k">← →</span>nav</span>
+  <span class="h"><span class="k">L</span>slides</span>
+  <span class="h"><span class="k">F</span>full</span>
+  <span class="h"><span class="k">S</span>notes</span>
 </div>
 <script>
 {reveal_js}
@@ -248,6 +261,8 @@ PAGE = """<!doctype html>
 // sync with the current slide (e.g. #/3) so any slide is directly linkable.
 var deck = new Reveal(document.querySelector(".reveal"), Object.assign({{
   hash: true,
+  controls: true,
+  progress: true,
   slideNumber: {slide_number},
   transition: "{transition}",
   plugins: [{plugins}]
@@ -300,6 +315,8 @@ def build(args) -> None:
     reveal_js = (REVEAL / "reveal.js").read_text(encoding="utf-8")
     slide_list_css = (REVEAL / "slide-list.css").read_text(encoding="utf-8")
     slide_list_js = (REVEAL / "slide-list.js").read_text(encoding="utf-8")
+    layouts_css = (REVEAL / "layouts.css").read_text(encoding="utf-8")
+    hud_css = (REVEAL / "hud.css").read_text(encoding="utf-8")
 
     plugins = []
     plugin_scripts = []
@@ -339,6 +356,8 @@ def build(args) -> None:
         theme_css=theme_css,
         code_css_block=code_css_block,
         slide_list_css=slide_list_css,
+        layouts_css=layouts_css,
+        hud_css=hud_css,
         slides=slides,
         reveal_js=reveal_js,
         slide_list_js=slide_list_js,

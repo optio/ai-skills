@@ -32,7 +32,10 @@ script does that. Your job is authoring good slides and choosing sensible option
 
 Create an HTML fragment file (e.g. `slides.html`) containing only the slides. Each
 top-level `<section>` is one slide. Start from `templates/slides-starter.html` — copy
-it and replace the content. `examples/example-slides.html` is a complete worked example.
+it and replace the content. For a menu of ready-made slide *types* (agenda, section
+divider, comparison, cards, flow, stats, quote, chart, code, image, closing…), copy
+from `examples/reference.html` — it demonstrates every layout helper below. Open the
+built `examples/reference-deck.html` to see them rendered.
 
 Author with these building blocks. They all render offline; nothing here fetches anything.
 
@@ -47,12 +50,12 @@ Author with these building blocks. They all render offline; nothing here fetches
 </section>
 ```
 
-**Two columns** — reveal centers content; use a flex row for side-by-side layout:
+**Two columns** — reveal centers content; use the `.cols` helper for side-by-side layout:
 ```html
 <section>
-  <div style="display:flex; gap:1.2em; align-items:flex-start; text-align:left;">
-    <div style="flex:1;">…left…</div>
-    <div style="flex:1;">…right…</div>
+  <div class="cols">
+    <div>…left…</div>
+    <div>…right…</div>
   </div>
 </section>
 ```
@@ -113,13 +116,34 @@ too much text, not too little. Keep these in mind while authoring:
 If the user gives you dense source material (a doc, notes, a transcript), your job is to
 *distill* it into slides — extract the headline points, not paste the prose.
 
+### Layout helper classes
+
+Every deck automatically includes a small set of utility classes for richer slide
+types, all theme-adaptive (they derive their colors from the active theme, so they look
+right on both light and dark). You don't have to use them — plain HTML works — but they
+save hand-styling. `examples/reference.html` shows each one in context; copy from there.
+
+| Class | What it makes |
+|---|---|
+| `.overline` | Small uppercase accent label above a heading (an "eyebrow"). |
+| `.hi` / `.muted` / `.lead` | Accent-colored inline emphasis / dimmed text / larger intro line. |
+| `.cols` > `div` | Equal columns side by side (add `.center` to vertically center). |
+| `.cards` > `.card` | A row of bordered cards (`.icon`, `<h3>`, `<p>`). |
+| `.stats` > `.stat` | KPI row of big numbers (`.num`) with small labels (`.lbl`). |
+| `.cmp` > `.bad` / `.good` | Two-panel red/green comparison. |
+| `.flow` > `.step` + `.arrow` | Horizontal process with connectors. |
+| `.toc` | Two-column numbered agenda (`.n` number, `.d` description). |
+| `.quote` + `.attr` | Large pull-quote with attribution. |
+| `.chart` > `.bar` | CSS-only bar chart; set each bar's `style="height:70%"` (add `.dim` to de-emphasize, `.cap` for a label). |
+
 ## Step 2 — Build the deck
 
 ```bash
-python scripts/build_deck.py --content slides.html --out deck.html --theme dark --title "My Talk"
+python scripts/build_deck.py --content slides.html --out deck.html --theme light --title "My Talk"
 ```
 
-The script prints what it did and ends with a self-check line. Options:
+`light` (the minimal default) suits most talks; use `--theme dark` for dim rooms or
+code-heavy decks. The script prints what it did and ends with a self-check line. Options:
 
 | Option | Default | Purpose |
 |---|---|---|
@@ -159,6 +183,9 @@ available, a screenshot of `file://…/deck.html` is a good automated check.
 
 ## Presenting & exporting (worth telling the user)
 
+- **On-screen guide:** a subtle keyboard-hint bar sits in the bottom-left of every deck,
+  with a progress bar and quiet nav arrows (bottom-right). All of it is hidden when
+  exporting to PDF.
 - **Navigate:** arrow keys or swipe · `Esc` slide overview · `F` fullscreen · `B` blackout.
 - **Jump to a slide:** press `L` for a searchable-style slide list — every slide with the
   current one highlighted; `↑`/`↓` move the selection, `Enter` jumps, `Esc` closes. This

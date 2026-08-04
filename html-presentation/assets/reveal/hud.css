@@ -1,0 +1,49 @@
+/*
+  Heads-up display: a subtle, persistent keyboard-hint bar (bottom-left) plus
+  restrained styling for reveal's own controls and progress bar. Colours are
+  derived from the active theme's --r-main-color / --r-link-color, so the HUD
+  reads correctly on both light and dark decks. Hidden when printing / exporting
+  to PDF. Self-contained; no network use.
+*/
+
+/* --- keyboard hint bar ------------------------------------------------- */
+.deck-hud {
+  position: fixed;
+  bottom: 14px;
+  left: 20px;
+  z-index: 90;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--r-main-color, #333);
+  opacity: 0.4;
+  transition: opacity 0.2s ease;
+  pointer-events: none; /* never intercept clicks meant for the slide */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.deck-hud:hover { opacity: 0.85; }
+.deck-hud .h { display: inline-flex; align-items: center; white-space: nowrap; }
+.deck-hud .k {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  padding: 2px 6px;
+  margin-right: 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--r-main-color, #333) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--r-main-color, #333) 22%, transparent);
+}
+
+/* --- subtle reveal controls + progress -------------------------------- */
+/* Dim the built-in nav arrows until hovered, so they read as a quiet switcher. */
+.reveal .controls { opacity: 0.5; transition: opacity 0.2s ease; }
+.reveal .controls:hover { opacity: 1; }
+/* Thin progress bar tinted with the theme accent. */
+.reveal .progress { height: 3px; color: var(--r-link-color); }
+
+@media print {
+  .deck-hud { display: none !important; }
+}

@@ -1,0 +1,106 @@
+/*
+  Layout helpers for richer slide types (agenda, cards, stats, comparison,
+  flow, quote, CSS bar charts, …). These are optional utility classes authors
+  can drop onto slide markup; nothing here is required for a plain deck.
+
+  Everything is derived from the active theme's variables (--r-main-color,
+  --r-link-color, --r-background-color) via color-mix, so a card or stat looks
+  right on both the light and dark theme without per-theme overrides.
+  Self-contained; no network use.
+*/
+
+/* Surfaces/lines derived from the theme so helpers adapt automatically. */
+.reveal {
+  --surface: color-mix(in srgb, var(--r-main-color) 5%, transparent);
+  --surface-2: color-mix(in srgb, var(--r-main-color) 9%, transparent);
+  --line: color-mix(in srgb, var(--r-main-color) 16%, transparent);
+  --muted: color-mix(in srgb, var(--r-main-color) 60%, transparent);
+}
+
+/* --- inline text accents ---------------------------------------------- */
+.reveal .overline {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.42em;
+  font-weight: 700;
+  color: var(--r-link-color);
+  margin-bottom: 0.6em;
+}
+.reveal .muted { color: var(--muted); }
+.reveal .hi { color: var(--r-link-color); font-weight: 700; }
+.reveal .lead { font-size: 1.15em; }
+
+/* --- columns ----------------------------------------------------------- */
+.reveal .cols { display: flex; gap: 1.2em; align-items: flex-start; text-align: left; }
+.reveal .cols > * { flex: 1 1 0; min-width: 0; }
+.reveal .cols.center { align-items: center; }
+
+/* --- card grid --------------------------------------------------------- */
+.reveal .cards { display: flex; gap: 1em; align-items: stretch; text-align: left; }
+.reveal .card {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8em 0.95em;
+}
+.reveal .card .icon { font-size: 1.7em; line-height: 1; display: block; margin-bottom: 0.25em; }
+.reveal .card h3 { margin: 0 0 0.25em; font-size: 1em; }
+.reveal .card p { margin: 0; font-size: 0.82em; color: var(--muted); }
+
+/* --- stat / KPI row ---------------------------------------------------- */
+.reveal .stats { display: flex; gap: 1.6em; justify-content: center; text-align: center; }
+.reveal .stat .num {
+  font-size: 2.6em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--r-link-color);
+}
+.reveal .stat .lbl {
+  font-size: 0.5em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 0.5em;
+}
+
+/* --- comparison (bad vs good) ----------------------------------------- */
+.reveal .cmp { display: flex; gap: 1.2em; text-align: left; }
+.reveal .cmp > div { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 0.8em 1em; border: 1px solid var(--line); }
+.reveal .cmp h3 { margin-top: 0; font-size: 0.95em; }
+.reveal .cmp .bad { border-color: color-mix(in srgb, #e5484d 55%, transparent); background: color-mix(in srgb, #e5484d 12%, transparent); }
+.reveal .cmp .good { border-color: color-mix(in srgb, #30a46c 55%, transparent); background: color-mix(in srgb, #30a46c 12%, transparent); }
+
+/* --- flow / process ---------------------------------------------------- */
+.reveal .flow { display: flex; align-items: center; justify-content: center; gap: 0.55em; flex-wrap: wrap; }
+.reveal .flow .step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55em 0.8em;
+  text-align: center;
+  font-size: 0.82em;
+}
+.reveal .flow .step .t { display: block; font-weight: 700; }
+.reveal .flow .arrow { color: var(--muted); font-size: 1.2em; }
+
+/* --- agenda / table of contents --------------------------------------- */
+.reveal .toc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em 1.8em; text-align: left; }
+.reveal .toc li { display: flex; gap: 0.7em; align-items: baseline; }
+.reveal .toc .n { color: var(--r-link-color); font-weight: 800; font-variant-numeric: tabular-nums; }
+.reveal .toc .d { color: var(--muted); font-size: 0.8em; }
+
+/* --- quote ------------------------------------------------------------- */
+.reveal .quote { max-width: 82%; margin: 0 auto; font-size: 1.25em; font-style: italic; line-height: 1.35; }
+.reveal .quote .attr { display: block; margin-top: 0.7em; font-size: 0.55em; font-style: normal; color: var(--muted); }
+
+/* --- CSS-only bar chart ----------------------------------------------- */
+.reveal .chart { display: flex; align-items: flex-end; justify-content: center; gap: 1.1em; height: 3.2em; margin-bottom: 2em; }
+.reveal .chart .bar { position: relative; width: 1.15em; background: var(--r-link-color); border-radius: 6px 6px 0 0; }
+.reveal .chart .bar.dim { background: var(--line); }
+.reveal .chart .bar .cap { position: absolute; bottom: -1.5em; left: 50%; transform: translateX(-50%); font-size: 0.42em; color: var(--muted); }
+
+/* --- section divider --------------------------------------------------- */
+.reveal .divider .kicker { font-size: 0.5em; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, #ffffff 75%, transparent); }

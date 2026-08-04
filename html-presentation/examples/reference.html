@@ -1,0 +1,176 @@
+<!--
+  Reference presentation for the html-presentation skill.
+
+  It demonstrates the common slide TYPES you can build, using the layout helper
+  classes the skill inlines automatically (.overline, .cols, .cards, .stats,
+  .cmp, .flow, .toc, .quote, .chart, .hi, .muted). Use it as a menu: copy a
+  section, swap in your content.
+
+  Build (light theme is the minimal default):
+    python scripts/build_deck.py --content examples/reference.html \
+      --out examples/reference-deck.html --theme light --title "Reference deck"
+-->
+
+<!-- 1. TITLE ---------------------------------------------------------------->
+<section>
+  <p class="overline">html-presentation skill</p>
+  <h1>Slide types, one file</h1>
+  <p class="lead muted">A tour of the layouts you can build — fully offline.</p>
+  <p><small>Press <span class="hi">L</span> for the slide list · arrow keys to move</small></p>
+  <aside class="notes">Welcome. This deck doubles as a cheat-sheet of slide types.</aside>
+</section>
+
+<!-- 2. AGENDA --------------------------------------------------------------->
+<section>
+  <p class="overline">Agenda</p>
+  <h2>What we'll cover</h2>
+  <ul class="toc">
+    <li><span class="n">01</span><span><strong>Message slides</strong><br><span class="d">titles, sections, statements</span></span></li>
+    <li><span class="n">02</span><span><strong>Structure</strong><br><span class="d">columns, cards, comparison</span></span></li>
+    <li><span class="n">03</span><span><strong>Process & data</strong><br><span class="d">flows, stats, charts</span></span></li>
+    <li><span class="n">04</span><span><strong>Evidence</strong><br><span class="d">quotes, code, images</span></span></li>
+  </ul>
+</section>
+
+<!-- 3. SECTION DIVIDER ------------------------------------------------------>
+<section data-background-color="#0066cc" class="divider">
+  <p class="kicker">Part one</p>
+  <h2 style="color:#fff;">Message slides</h2>
+  <p style="color:#dbeafe;">One idea, stated plainly.</p>
+</section>
+
+<!-- 4. CONTENT WITH HIGHLIGHTS ---------------------------------------------->
+<section>
+  <p class="overline">Statement</p>
+  <h2>Say one thing per slide</h2>
+  <p class="lead">The fastest deck to read is the one with the <span class="hi">fewest words</span>.
+     Put the detail in your <span class="hi">voice</span>, not the slide.</p>
+  <p class="muted">Bullets are a prompt for the speaker — not a document for the reader.</p>
+</section>
+
+<!-- 5. COMPARISON ----------------------------------------------------------->
+<section>
+  <p class="overline">Before / after</p>
+  <h2>Comparison</h2>
+  <div class="cmp">
+    <div class="bad">
+      <h3>❌ Wall of text</h3>
+      <ul>
+        <li>Six dense bullets</li>
+        <li>Full sentences</li>
+        <li>Read, don't listen</li>
+      </ul>
+    </div>
+    <div class="good">
+      <h3>✅ One idea</h3>
+      <ul>
+        <li>Short phrases</li>
+        <li>Room to breathe</li>
+        <li>Eyes back on you</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CARD GRID ------------------------------------------------------------>
+<section>
+  <p class="overline">Structure</p>
+  <h2>Card grid</h2>
+  <div class="cards">
+    <div class="card"><span class="icon">📦</span><h3>Self-contained</h3><p>One HTML file, no network.</p></div>
+    <div class="card"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present.</p></div>
+    <div class="card"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide is linkable.</p></div>
+  </div>
+</section>
+
+<!-- 7. FLOW / PROCESS ------------------------------------------------------->
+<section>
+  <p class="overline">Process</p>
+  <h2>How a deck is built</h2>
+  <div class="flow">
+    <div class="step"><span class="t">Write</span>sections</div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="t">Build</span>inline + embed</div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="t">Verify</span>offline check</div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="t">Present</span>one file</div>
+  </div>
+</section>
+
+<!-- 8. STATS / KPI ---------------------------------------------------------->
+<section>
+  <p class="overline">By the numbers</p>
+  <h2>Lean by default</h2>
+  <div class="stats">
+    <div class="stat"><div class="num">1</div><div class="lbl">HTML file</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">Network calls</div></div>
+    <div class="stat"><div class="num">~180<span style="font-size:.4em">KB</span></div><div class="lbl">Plain deck</div></div>
+  </div>
+</section>
+
+<!-- 9. QUOTE ---------------------------------------------------------------->
+<section>
+  <blockquote class="quote">
+    “The design disappears so your message stands out.”
+    <span class="attr">— the minimal-light design philosophy</span>
+  </blockquote>
+</section>
+
+<!-- 10. CHART (CSS only) ---------------------------------------------------->
+<section>
+  <p class="overline">Data</p>
+  <h2>CSS-only bar chart</h2>
+  <div class="chart">
+    <div class="bar dim" style="height:35%"><span class="cap">Q1</span></div>
+    <div class="bar dim" style="height:55%"><span class="cap">Q2</span></div>
+    <div class="bar dim" style="height:70%"><span class="cap">Q3</span></div>
+    <div class="bar" style="height:100%"><span class="cap">Q4</span></div>
+  </div>
+  <p class="muted"><small>No chart library — just divs with a height.</small></p>
+</section>
+
+<!-- 11. CODE ---------------------------------------------------------------->
+<section>
+  <p class="overline">Evidence</p>
+  <h2>Code, highlighted</h2>
+  <pre><code class="language-bash" data-trim>
+python scripts/build_deck.py \
+  --content slides.html \
+  --out deck.html --theme light
+  </code></pre>
+</section>
+
+<!-- 12. IMAGE + TEXT (two columns) ------------------------------------------>
+<section>
+  <p class="overline">Media</p>
+  <h2>Image + text</h2>
+  <div class="cols center">
+    <div><img src="images/logo.svg" alt="logo" style="width:80%; border-radius:14px;"></div>
+    <div>
+      <p>Reference a <span class="hi">local path</span>; the build embeds it as a
+         data URI so the picture travels inside the file.</p>
+      <p class="muted"><small>Downscale large photos before embedding.</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- 13. VERTICAL STACK (optional detail) ------------------------------------>
+<section>
+  <section>
+    <p class="overline">Appendix</p>
+    <h2>Go deeper on demand</h2>
+    <p>Press <span class="hi">Down</span> for detail that doesn't interrupt the main flow.</p>
+  </section>
+  <section>
+    <h3>Sub-slide</h3>
+    <p class="muted">Vertical slides show up indented in the <span class="hi">L</span> list.</p>
+  </section>
+</section>
+
+<!-- 14. CLOSING ------------------------------------------------------------->
+<section data-background-color="#0a0a0a">
+  <h2 style="color:#fff;">Thanks</h2>
+  <p style="color:#bbb;">Copy any slide above and make it yours.</p>
+  <aside class="notes">End on a clear ask or a single takeaway.</aside>
+</section>
