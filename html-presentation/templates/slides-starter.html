@@ -1,0 +1,78 @@
+<!--
+  Slide content fragment for build_deck.py.
+
+  Write ONE <section> per slide. Nest <section> elements to make vertical
+  (sub-slide) stacks. This file is just the slides — the build script wraps it
+  in the full reveal.js document and inlines everything into one .html file:
+
+      python scripts/build_deck.py --content this-file.html --out deck.html --theme light
+
+  Handy authoring patterns are shown below; delete what you don't need.
+-->
+
+<!-- Title slide -->
+<section>
+  <h1>Presentation title</h1>
+  <p>Subtitle or one-line description</p>
+  <p><small>Presenter · Date</small></p>
+</section>
+
+<!-- Bullets. Add class="fragment" to reveal items one click at a time. -->
+<section>
+  <h2>Section heading</h2>
+  <ul>
+    <li>First point</li>
+    <li class="fragment">Revealed on the next click</li>
+    <li class="fragment">And the next</li>
+  </ul>
+</section>
+
+<!-- Two-column layout using a flexbox helper (see the .cols rule the skill injects,
+     or just use inline style as below). -->
+<section>
+  <h2>Two columns</h2>
+  <div style="display:flex; gap:1em; align-items:flex-start;">
+    <div style="flex:1;">
+      <h3>Left</h3>
+      <p>Text, an image, anything.</p>
+    </div>
+    <div style="flex:1;">
+      <h3>Right</h3>
+      <p>Second column content.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Image slide. Use a LOCAL path — the build script base64-embeds it. -->
+<section>
+  <h2>An image</h2>
+  <img src="images/diagram.png" alt="Describe the image">
+</section>
+
+<!-- Full-bleed background (color, image, or gradient). -->
+<section data-background-color="#0f1020">
+  <h2 style="color:#fff;">Full-bleed background</h2>
+  <p style="color:#cbd5e1;">Use data-background-color / data-background-image / data-background-gradient.</p>
+</section>
+
+<!-- Code slide. A language-* class triggers syntax highlighting automatically. -->
+<section>
+  <h2>Code</h2>
+  <pre><code class="language-python" data-trim data-line-numbers>
+def greet(name):
+    return f"Hello, {name}!"
+  </code></pre>
+</section>
+
+<!-- Vertical stack: press Down to go deeper, then continue Right. -->
+<section>
+  <section><h2>Vertical stack</h2><p>Press the Down arrow.</p></section>
+  <section><h3>Sub-slide</h3><p>Good for optional detail.</p></section>
+</section>
+
+<!-- Speaker notes (visible in the 'S' speaker view; hidden from the audience). -->
+<section>
+  <h2>With notes</h2>
+  <p>The audience sees this.</p>
+  <aside class="notes">Only the presenter sees this. Remind them to breathe.</aside>
+</section>
