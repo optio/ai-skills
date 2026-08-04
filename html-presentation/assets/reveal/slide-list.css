@@ -69,10 +69,10 @@
 }
 
 /* The slide the presentation is actually on right now. */
-.sl-row.sl-current .sl-num { color: #0a84ff; }
+.sl-row.sl-current .sl-num { color: #e8590c; }
 .sl-row.sl-current .sl-label { color: #fff; font-weight: 600; }
 .sl-row.sl-current {
-  box-shadow: inset 3px 0 0 #0a84ff;
+  box-shadow: inset 3px 0 0 #e8590c;
 }
 
 .sl-num {

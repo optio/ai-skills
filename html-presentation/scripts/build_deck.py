@@ -9,7 +9,7 @@ opens with a double-click and works with no network connection, ever.
 
 Typical use:
     python scripts/build_deck.py --content slides.html --out deck.html \
-        --title "My Talk" --theme dark
+        --title "My Talk"
 
 Design notes for anyone extending this:
   * stdlib only — no pip installs, so it runs anywhere Python 3.8+ does.
@@ -65,23 +65,10 @@ def die(msg: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Theme resolution
+# Theme
 # ---------------------------------------------------------------------------
-def resolve_theme(name: str) -> Path:
-    """Map a theme name (or path) to a css file. 'light'/'dark' are our custom
-    offline themes; 'reveal-<x>' are the vendored reveal themes; anything ending
-    in .css is treated as a direct path."""
-    if name.endswith(".css"):
-        p = Path(name)
-        if not p.exists():
-            die(f"theme file not found: {name}")
-        return p
-    candidate = THEMES / f"{name}.css"
-    if candidate.exists():
-        return candidate
-    available = sorted(p.stem for p in THEMES.glob("*.css"))
-    die(f"unknown theme '{name}'. Available: {', '.join(available)} "
-        f"(or pass a path to a .css file)")
+# The skill ships one theme: a minimal light look with an orange accent.
+THEME = THEMES / "theme.css"
 
 
 def strip_external_imports(css: str) -> str:
@@ -310,8 +297,7 @@ def build(args) -> None:
     # Load core assets.
     reset_css = (REVEAL / "reset.css").read_text(encoding="utf-8")
     reveal_css = (REVEAL / "reveal.css").read_text(encoding="utf-8")
-    theme_css = strip_external_imports(
-        resolve_theme(args.theme).read_text(encoding="utf-8"))
+    theme_css = strip_external_imports(THEME.read_text(encoding="utf-8"))
     reveal_js = (REVEAL / "reveal.js").read_text(encoding="utf-8")
     slide_list_css = (REVEAL / "slide-list.css").read_text(encoding="utf-8")
     slide_list_js = (REVEAL / "slide-list.js").read_text(encoding="utf-8")
@@ -374,7 +360,7 @@ def build(args) -> None:
     # Report.
     size_kb = out_path.stat().st_size / 1024
     log(f"built {out_path}  ({size_kb:.0f} KB)")
-    log(f"  theme: {args.theme}   transition: {args.transition}   "
+    log(f"  transition: {args.transition}   "
         f"highlight: {'on' if want_highlight else 'off'}   "
         f"notes: {'on' if want_notes else 'off'}")
     if stats.get("embedded"):
@@ -415,8 +401,6 @@ def main() -> None:
     ap.add_argument("--out", required=True, help="Output .html path.")
     ap.add_argument("--title", default=None,
                     help="Document <title>. Defaults to the first heading in the deck.")
-    ap.add_argument("--theme", default="light",
-                    help="Theme name (light, dark, reveal-serif, reveal-dracula, …) or a .css path.")
     ap.add_argument("--transition", default="slide",
                     choices=["none", "fade", "slide", "convex", "concave", "zoom"],
                     help="Slide transition (default: slide).")

@@ -119,9 +119,9 @@ If the user gives you dense source material (a doc, notes, a transcript), your j
 ### Layout helper classes
 
 Every deck automatically includes a small set of utility classes for richer slide
-types, all theme-adaptive (they derive their colors from the active theme, so they look
-right on both light and dark). You don't have to use them — plain HTML works — but they
-save hand-styling. `examples/reference.html` shows each one in context; copy from there.
+types. They derive their colors from the theme, so the accent stays consistent
+everywhere. You don't have to use them — plain HTML works — but they save hand-styling.
+`examples/reference.html` shows each one in context; copy from there.
 
 | Class | What it makes |
 |---|---|
@@ -139,36 +139,31 @@ save hand-styling. `examples/reference.html` shows each one in context; copy fro
 ## Step 2 — Build the deck
 
 ```bash
-python scripts/build_deck.py --content slides.html --out deck.html --theme light --title "My Talk"
+python scripts/build_deck.py --content slides.html --out deck.html --title "My Talk"
 ```
 
-`light` (the minimal default) suits most talks; use `--theme dark` for dim rooms or
-code-heavy decks. The script prints what it did and ends with a self-check line. Options:
+The script prints what it did and ends with a self-check line. Options:
 
 | Option | Default | Purpose |
 |---|---|---|
 | `--content` | *(required)* | The slide fragment file from Step 1. |
 | `--out` | *(required)* | Output `.html` path. |
 | `--title` | first heading | Document `<title>` / browser tab text. |
-| `--theme` | `light` | `light`, `dark`, or a vendored reveal theme (see below), or a `.css` path. |
 | `--transition` | `slide` | `none`, `fade`, `slide`, `convex`, `concave`, `zoom`. |
 | `--highlight` | `auto` | Code highlighting. `auto` inlines it only when the deck has code (it adds ~900 KB, so leave it off otherwise). |
-| `--code-theme` | `monokai` | `monokai` or `zenburn`, when highlighting is on. |
+| `--code-theme` | `monokai` | Highlight.js code-block theme (`monokai` or `zenburn`), when highlighting is on. |
 | `--notes` | `auto` | Speaker-notes plugin. `auto` = on when `<aside class="notes">` is present. |
 | `--slide-number` | `c/t` | reveal `slideNumber` (`c/t`, `c`, or `false`). |
 | `--base-dir` | content's dir | Where relative image paths are resolved from. |
 | `--reveal-config` | `{}` | JSON merged into `Reveal.initialize()` for advanced options. |
 
-**Themes.** Two custom offline themes ship as the primary choices:
-- `light` — minimal, Apple-keynote-inspired: off-white `#fafafa` canvas, near-black
-  **bold, tightly-tracked** headings, a single restrained blue accent. "The design
-  disappears so the message stands out." The best default for business/technical talks
-  and anything projected in a bright room.
-- `dark` — near-black background, light text, soft blue accent. Good for dim rooms,
-  screenshares, and code-heavy talks.
-
-Also available (vendored from reveal.js, fonts made offline-safe): `reveal-serif`,
-`reveal-simple`, `reveal-sky`, `reveal-night`, `reveal-dracula`, `reveal-blood`.
+**Theme.** The skill ships a single, deliberate theme (`assets/themes/theme.css`): a
+minimal, Apple-keynote-inspired **light** look — off-white `#fafafa` canvas, near-black
+**bold, tightly-tracked** headings, and one restrained **orange** accent (`#e8590c`).
+"The design disappears so the message stands out." Everything (the accent on links,
+overlines, KPI numbers, the progress bar, and nav arrows) is driven from this one theme,
+so decks look consistent with no theme choice to make. To adjust the look, edit
+`theme.css` — the layout helpers and HUD pick up its variables automatically.
 
 ## Step 3 — Verify
 

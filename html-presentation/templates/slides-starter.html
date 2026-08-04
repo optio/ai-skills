@@ -5,7 +5,7 @@
   (sub-slide) stacks. This file is just the slides — the build script wraps it
   in the full reveal.js document and inlines everything into one .html file:
 
-      python scripts/build_deck.py --content this-file.html --out deck.html --theme light
+      python scripts/build_deck.py --content this-file.html --out deck.html
 
   Handy authoring patterns are shown below; delete what you don't need.
 -->
@@ -27,16 +27,15 @@
   </ul>
 </section>
 
-<!-- Two-column layout using a flexbox helper (see the .cols rule the skill injects,
-     or just use inline style as below). -->
+<!-- Two-column layout using the .cols helper the skill injects. -->
 <section>
   <h2>Two columns</h2>
-  <div style="display:flex; gap:1em; align-items:flex-start;">
-    <div style="flex:1;">
+  <div class="cols">
+    <div>
       <h3>Left</h3>
       <p>Text, an image, anything.</p>
     </div>
-    <div style="flex:1;">
+    <div>
       <h3>Right</h3>
       <p>Second column content.</p>
     </div>
