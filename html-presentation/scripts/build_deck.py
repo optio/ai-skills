@@ -228,6 +228,9 @@ PAGE = """<!doctype html>
 {theme_css}
 </style>
 {code_css_block}
+<style>
+{slide_list_css}
+</style>
 </head>
 <body>
 <div class="reveal">
@@ -240,12 +243,20 @@ PAGE = """<!doctype html>
 </script>
 {plugin_js_block}
 <script>
-Reveal.initialize(Object.assign({{
+// reveal.js 6 keeps its runtime API on the instance, not the global, so we create
+// an explicit deck and hand it to our slide-list overlay. hash:true keeps the URL in
+// sync with the current slide (e.g. #/3) so any slide is directly linkable.
+var deck = new Reveal(document.querySelector(".reveal"), Object.assign({{
   hash: true,
   slideNumber: {slide_number},
   transition: "{transition}",
   plugins: [{plugins}]
 }}, {extra_config}));
+window.revealDeck = deck;
+deck.initialize();
+</script>
+<script>
+{slide_list_js}
 </script>
 </body>
 </html>
@@ -287,6 +298,8 @@ def build(args) -> None:
     theme_css = strip_external_imports(
         resolve_theme(args.theme).read_text(encoding="utf-8"))
     reveal_js = (REVEAL / "reveal.js").read_text(encoding="utf-8")
+    slide_list_css = (REVEAL / "slide-list.css").read_text(encoding="utf-8")
+    slide_list_js = (REVEAL / "slide-list.js").read_text(encoding="utf-8")
 
     plugins = []
     plugin_scripts = []
@@ -325,8 +338,10 @@ def build(args) -> None:
         reveal_css=reveal_css,
         theme_css=theme_css,
         code_css_block=code_css_block,
+        slide_list_css=slide_list_css,
         slides=slides,
         reveal_js=reveal_js,
+        slide_list_js=slide_list_js,
         plugin_js_block="\n".join(plugin_scripts),
         slide_number=json.dumps(args.slide_number),
         transition=args.transition,

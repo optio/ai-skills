@@ -136,8 +136,10 @@ The script prints what it did and ends with a self-check line. Options:
 | `--reveal-config` | `{}` | JSON merged into `Reveal.initialize()` for advanced options. |
 
 **Themes.** Two custom offline themes ship as the primary choices:
-- `light` — clean white background, modern system sans, blue accent. Good default for
-  business/technical talks and anything projected in a bright room.
+- `light` — minimal, Apple-keynote-inspired: off-white `#fafafa` canvas, near-black
+  **bold, tightly-tracked** headings, a single restrained blue accent. "The design
+  disappears so the message stands out." The best default for business/technical talks
+  and anything projected in a bright room.
 - `dark` — near-black background, light text, soft blue accent. Good for dim rooms,
   screenshares, and code-heavy talks.
 
@@ -158,6 +160,12 @@ available, a screenshot of `file://…/deck.html` is a good automated check.
 ## Presenting & exporting (worth telling the user)
 
 - **Navigate:** arrow keys or swipe · `Esc` slide overview · `F` fullscreen · `B` blackout.
+- **Jump to a slide:** press `L` for a searchable-style slide list — every slide with the
+  current one highlighted; `↑`/`↓` move the selection, `Enter` jumps, `Esc` closes. This
+  is built into every deck automatically (no setup).
+- **Deep links:** the URL hash tracks the current slide (e.g. `deck.html#/3`, or `#/3/1`
+  for a vertical sub-slide), so you can bookmark or share a link that opens on an exact
+  slide. This is on by default (`hash: true`).
 - **Speaker view:** press `S` for a presenter window with notes, timer, and next-slide
   preview. Caveat: the pop-out speaker window needs the file served over `http://`
   (`python -m http.server` in the deck's folder), because a `file://` page can't open it.
