@@ -134,7 +134,16 @@ everywhere. You don't have to use them — plain HTML works — but they save ha
 | `.flow` > `.step` + `.arrow` | Horizontal process with connectors. |
 | `.toc` | Two-column numbered agenda (`.n` number, `.d` description). |
 | `.quote` + `.attr` | Large pull-quote with attribution. |
+| `.qcard` (+ `.who`) | Small quote card for a list of example quotes (pair with `.cols` for quotes-left / explanation-right). |
 | `.chart` > `.bar` | CSS-only bar chart; set each bar's `style="height:70%"` (add `.dim` to de-emphasize, `.cap` for a label). |
+| `.figure` > `<svg>` + `.legend` | Inline-SVG charts (e.g. a multi-line timeline). Color series with `.series .s1/.s2/.s3` (accent + two neutrals); `.grid`/`.axis`/`.tick` style the frame. |
+| `.quadrant` | Gartner-style X/Y magic quadrant: `.q-label.tl/.tr/.bl/.br` corner labels and `.dot` points placed with `style="left:%; bottom:%"` (add `.lft` to flip a dot's label left, `.muted-dot` for non-highlighted points); wrap in `.quadrant-wrap` with `.axis-y` / `.axis-x`. |
+| `.timeline` > `.milestone` | Horizontal milestone timeline (`.pt` dot, `.date`, `.txt`). |
+
+For charts the pattern is: **author the data as an inline `<svg>`** (or positioned
+`.dot`s) and let these classes color it from the theme — no chart library, fully
+offline. `examples/reference.html` has a worked multi-line chart, quadrant, and timeline
+to copy.
 
 ## Step 2 — Build the deck
 

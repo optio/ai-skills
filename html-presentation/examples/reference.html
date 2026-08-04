@@ -3,8 +3,9 @@
 
   It demonstrates the common slide TYPES you can build, using the layout helper
   classes the skill inlines automatically (.overline, .cols, .cards, .stats,
-  .cmp, .flow, .toc, .quote, .chart, .hi, .muted). Use it as a menu: copy a
-  section, swap in your content.
+  .cmp, .flow, .toc, .quote, .qcard, .chart, plus inline-SVG .figure charts, the
+  Gartner .quadrant, and the .timeline). Use it as a menu: copy a section, swap
+  in your content.
 
   Build:
     python scripts/build_deck.py --content examples/reference.html \
@@ -128,6 +129,101 @@
     <div class="bar" style="height:100%"><span class="cap">Q4</span></div>
   </div>
   <p class="muted"><small>No chart library — just divs with a height.</small></p>
+</section>
+
+<!-- 10b. MULTI-LINE CHART ON A TIMELINE (inline SVG) ------------------------>
+<section>
+  <p class="overline">Data · trend</p>
+  <h2>Multi-line timeline</h2>
+  <div class="figure">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Three metrics over 2021 to 2025">
+      <!-- gridlines -->
+      <line class="grid" x1="60" y1="190" x2="600" y2="190"/>
+      <line class="grid" x1="60" y1="130" x2="600" y2="130"/>
+      <line class="grid" x1="60" y1="70"  x2="600" y2="70"/>
+      <!-- axes -->
+      <line class="axis" x1="60" y1="40" x2="60" y2="250"/>
+      <line class="axis" x1="60" y1="250" x2="600" y2="250"/>
+      <!-- series -->
+      <polyline class="series s3" points="60,228 195,206 330,195 465,162 600,129"/>
+      <polyline class="series s2" points="60,173 195,162 330,129 465,136 600,96"/>
+      <polyline class="series s1" points="60,206 195,151 330,140 465,85 600,52"/>
+      <!-- accent series vertices -->
+      <circle class="s1 fill" cx="60"  cy="206" r="4"/>
+      <circle class="s1 fill" cx="195" cy="151" r="4"/>
+      <circle class="s1 fill" cx="330" cy="140" r="4"/>
+      <circle class="s1 fill" cx="465" cy="85"  r="4"/>
+      <circle class="s1 fill" cx="600" cy="52"  r="4"/>
+      <!-- x ticks -->
+      <text class="tick" x="60"  y="272" text-anchor="middle">2021</text>
+      <text class="tick" x="195" y="272" text-anchor="middle">2022</text>
+      <text class="tick" x="330" y="272" text-anchor="middle">2023</text>
+      <text class="tick" x="465" y="272" text-anchor="middle">2024</text>
+      <text class="tick" x="600" y="272" text-anchor="middle">2025</text>
+    </svg>
+  </div>
+  <div class="legend">
+    <span class="key"><span class="sw s1"></span>Revenue</span>
+    <span class="key"><span class="sw s2"></span>Active users</span>
+    <span class="key"><span class="sw s3"></span>Cost</span>
+  </div>
+</section>
+
+<!-- 10c. X/Y QUADRANT (Gartner-style) --------------------------------------->
+<section>
+  <p class="overline">Positioning</p>
+  <h2>X / Y quadrant</h2>
+  <div class="quadrant-wrap">
+    <span class="axis-y">Ability to execute →</span>
+    <div class="quadrant">
+      <span class="q-label tl">Challengers</span>
+      <span class="q-label tr">Leaders</span>
+      <span class="q-label bl">Niche players</span>
+      <span class="q-label br">Visionaries</span>
+      <span class="dot lft" style="left:74%; bottom:78%"><b>Us</b></span>
+      <span class="dot muted-dot" style="left:38%; bottom:64%"><b>Rival A</b></span>
+      <span class="dot muted-dot lft" style="left:80%; bottom:32%"><b>Rival B</b></span>
+      <span class="dot muted-dot" style="left:24%; bottom:22%"><b>Startup</b></span>
+    </div>
+  </div>
+  <p class="axis-x">Completeness of vision →</p>
+</section>
+
+<!-- 10d. TIMELINE OF MILESTONES --------------------------------------------->
+<section>
+  <p class="overline">Roadmap</p>
+  <h2>Milestones</h2>
+  <div class="timeline">
+    <div class="milestone"><div class="pt"></div><div class="date">2019</div><div class="txt">Founded</div></div>
+    <div class="milestone"><div class="pt"></div><div class="date">2021</div><div class="txt">v1.0 shipped</div></div>
+    <div class="milestone"><div class="pt"></div><div class="date">2023</div><div class="txt">Series A</div></div>
+    <div class="milestone"><div class="pt"></div><div class="date">2024</div><div class="txt">100k users</div></div>
+    <div class="milestone"><div class="pt"></div><div class="date">2025</div><div class="txt">Global launch</div></div>
+  </div>
+  <p class="muted"><small>Evenly spaced markers on one line — dates above, detail below.</small></p>
+</section>
+
+<!-- 10e. QUOTES + EXPLANATION ----------------------------------------------->
+<section>
+  <p class="overline">Voice of customer</p>
+  <h2>What people say</h2>
+  <div class="cols">
+    <div>
+      <blockquote class="qcard">“It just works — I sent the file and they opened it offline.”
+        <span class="who">— Priya, product lead</span></blockquote>
+      <blockquote class="qcard">“No more ‘which plugin do I need’ before a talk.”
+        <span class="who">— Marco, developer advocate</span></blockquote>
+      <blockquote class="qcard">“The slide list makes Q&amp;A jumps painless.”
+        <span class="who">— Dana, sales engineer</span></blockquote>
+    </div>
+    <div style="font-size:0.82em;">
+      <h3>The pattern</h3>
+      <p>Real quotes on the <span class="hi">left</span>; your reading of them on the
+         <span class="hi">right</span>.</p>
+      <p class="muted">Three short quotes beat one long testimonial — they show a
+         pattern the explanation can turn into an argument.</p>
+    </div>
+  </div>
 </section>
 
 <!-- 11. CODE ---------------------------------------------------------------->

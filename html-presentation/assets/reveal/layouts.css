@@ -102,5 +102,92 @@
 .reveal .chart .bar.dim { background: var(--line); }
 .reveal .chart .bar .cap { position: absolute; bottom: -1.5em; left: 50%; transform: translateX(-50%); font-size: 0.42em; color: var(--muted); }
 
+/* --- inline SVG charts (line chart, scatter, …) ----------------------- */
+/* Author the data as an inline <svg>; these classes color it from the theme.
+   A small categorical palette (accent + two neutrals) keeps multi-series
+   charts legible while staying on-brand. */
+.reveal .figure { text-align: center; }
+.reveal .figure svg { width: 82%; height: auto; max-height: 62vh; }
+.reveal svg .grid { stroke: color-mix(in srgb, var(--r-main-color) 8%, transparent); stroke-width: 1; }
+.reveal svg .axis { stroke: var(--line); stroke-width: 1.5; }
+.reveal svg .tick { fill: var(--muted); font-size: 13px; font-family: system-ui, sans-serif; }
+.reveal svg .series { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.reveal svg .s1 { stroke: var(--r-link-color); }               /* accent orange */
+.reveal svg .s2 { stroke: #334155; }                            /* slate */
+.reveal svg .s3 { stroke: #94a3b8; }                            /* muted gray */
+.reveal svg .s1.fill { fill: var(--r-link-color); stroke: none; }
+.reveal svg .s2.fill { fill: #334155; stroke: none; }
+.reveal svg .s3.fill { fill: #94a3b8; stroke: none; }
+
+.reveal .legend { display: flex; gap: 1.4em; justify-content: center; margin-top: 0.5em; font-size: 0.5em; color: var(--muted); }
+.reveal .legend .key { display: inline-flex; align-items: center; gap: 0.45em; }
+.reveal .legend .sw { width: 0.9em; height: 0.9em; border-radius: 3px; display: inline-block; }
+.reveal .legend .sw.s1 { background: var(--r-link-color); }
+.reveal .legend .sw.s2 { background: #334155; }
+.reveal .legend .sw.s3 { background: #94a3b8; }
+
+/* --- X/Y quadrant (Gartner-style magic quadrant) ---------------------- */
+.reveal .quadrant-wrap { display: flex; align-items: stretch; justify-content: center; gap: 0.6em; }
+.reveal .axis-y { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; color: var(--muted); font-size: 0.46em; letter-spacing: 0.04em; }
+.reveal .axis-x { color: var(--muted); font-size: 0.46em; text-align: center; margin-top: 0.45em; letter-spacing: 0.04em; }
+.reveal .quadrant {
+  position: relative;
+  width: min(560px, 68%);
+  aspect-ratio: 1 / 0.74;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  /* faint cross dividing the four quadrants */
+  background:
+    linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat;
+}
+.reveal .quadrant .q-label { position: absolute; font-size: 0.38em; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.reveal .quadrant .q-label.tl { top: 9px; left: 11px; }
+.reveal .quadrant .q-label.tr { top: 9px; right: 11px; text-align: right; }
+.reveal .quadrant .q-label.bl { bottom: 9px; left: 11px; }
+.reveal .quadrant .q-label.br { bottom: 9px; right: 11px; text-align: right; }
+.reveal .quadrant .dot {
+  position: absolute;
+  width: 0.7em; height: 0.7em;
+  background: var(--r-link-color);
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--r-link-color) 20%, transparent);
+}
+.reveal .quadrant .dot b {
+  position: absolute; left: 130%; top: 50%; transform: translateY(-50%);
+  font-size: 0.46em; font-weight: 600; white-space: nowrap; color: var(--r-main-color);
+}
+.reveal .quadrant .dot.lft b { left: auto; right: 130%; } /* label to the left for right-side dots */
+.reveal .quadrant .dot.muted-dot { background: #94a3b8; box-shadow: 0 0 0 4px color-mix(in srgb, #94a3b8 20%, transparent); }
+
+/* --- horizontal timeline of milestones -------------------------------- */
+.reveal .timeline { position: relative; display: flex; justify-content: space-between; align-items: flex-start; margin: 1.4em 0 0.4em; padding: 0 1%; }
+.reveal .timeline::before { content: ""; position: absolute; left: 3%; right: 3%; top: 6px; height: 2px; background: var(--line); }
+.reveal .milestone { position: relative; flex: 1 1 0; min-width: 0; text-align: center; padding: 0 0.4em; }
+.reveal .milestone .pt {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--r-link-color);
+  margin: 0 auto;
+  box-shadow: 0 0 0 4px var(--r-background-color); /* punches a gap in the line */
+  position: relative; z-index: 1;
+}
+.reveal .milestone .date { font-weight: 800; color: var(--r-link-color); font-size: 0.6em; margin-top: 0.55em; letter-spacing: -0.01em; }
+.reveal .milestone .txt { font-size: 0.52em; color: var(--muted); margin-top: 0.25em; line-height: 1.3; }
+
+/* --- quote examples (list of short quote cards) ----------------------- */
+.reveal .qcard {
+  background: var(--surface);
+  border-left: 3px solid var(--r-link-color);
+  border-radius: 8px;
+  padding: 0.45em 0.7em;
+  margin: 0 0 0.5em;
+  font-style: italic;
+  font-size: 0.66em;
+  line-height: 1.3;
+}
+.reveal .qcard .who { display: block; font-style: normal; font-size: 0.82em; color: var(--muted); margin-top: 0.2em; }
+
 /* --- section divider --------------------------------------------------- */
 .reveal .divider .kicker { font-size: 0.5em; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, #ffffff 75%, transparent); }

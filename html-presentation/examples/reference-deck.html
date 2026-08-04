@@ -315,6 +315,93 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 .reveal .chart .bar.dim { background: var(--line); }
 .reveal .chart .bar .cap { position: absolute; bottom: -1.5em; left: 50%; transform: translateX(-50%); font-size: 0.42em; color: var(--muted); }
 
+/* --- inline SVG charts (line chart, scatter, …) ----------------------- */
+/* Author the data as an inline <svg>; these classes color it from the theme.
+   A small categorical palette (accent + two neutrals) keeps multi-series
+   charts legible while staying on-brand. */
+.reveal .figure { text-align: center; }
+.reveal .figure svg { width: 82%; height: auto; max-height: 62vh; }
+.reveal svg .grid { stroke: color-mix(in srgb, var(--r-main-color) 8%, transparent); stroke-width: 1; }
+.reveal svg .axis { stroke: var(--line); stroke-width: 1.5; }
+.reveal svg .tick { fill: var(--muted); font-size: 13px; font-family: system-ui, sans-serif; }
+.reveal svg .series { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.reveal svg .s1 { stroke: var(--r-link-color); }               /* accent orange */
+.reveal svg .s2 { stroke: #334155; }                            /* slate */
+.reveal svg .s3 { stroke: #94a3b8; }                            /* muted gray */
+.reveal svg .s1.fill { fill: var(--r-link-color); stroke: none; }
+.reveal svg .s2.fill { fill: #334155; stroke: none; }
+.reveal svg .s3.fill { fill: #94a3b8; stroke: none; }
+
+.reveal .legend { display: flex; gap: 1.4em; justify-content: center; margin-top: 0.5em; font-size: 0.5em; color: var(--muted); }
+.reveal .legend .key { display: inline-flex; align-items: center; gap: 0.45em; }
+.reveal .legend .sw { width: 0.9em; height: 0.9em; border-radius: 3px; display: inline-block; }
+.reveal .legend .sw.s1 { background: var(--r-link-color); }
+.reveal .legend .sw.s2 { background: #334155; }
+.reveal .legend .sw.s3 { background: #94a3b8; }
+
+/* --- X/Y quadrant (Gartner-style magic quadrant) ---------------------- */
+.reveal .quadrant-wrap { display: flex; align-items: stretch; justify-content: center; gap: 0.6em; }
+.reveal .axis-y { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; color: var(--muted); font-size: 0.46em; letter-spacing: 0.04em; }
+.reveal .axis-x { color: var(--muted); font-size: 0.46em; text-align: center; margin-top: 0.45em; letter-spacing: 0.04em; }
+.reveal .quadrant {
+  position: relative;
+  width: min(560px, 68%);
+  aspect-ratio: 1 / 0.74;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  /* faint cross dividing the four quadrants */
+  background:
+    linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat;
+}
+.reveal .quadrant .q-label { position: absolute; font-size: 0.38em; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.reveal .quadrant .q-label.tl { top: 9px; left: 11px; }
+.reveal .quadrant .q-label.tr { top: 9px; right: 11px; text-align: right; }
+.reveal .quadrant .q-label.bl { bottom: 9px; left: 11px; }
+.reveal .quadrant .q-label.br { bottom: 9px; right: 11px; text-align: right; }
+.reveal .quadrant .dot {
+  position: absolute;
+  width: 0.7em; height: 0.7em;
+  background: var(--r-link-color);
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--r-link-color) 20%, transparent);
+}
+.reveal .quadrant .dot b {
+  position: absolute; left: 130%; top: 50%; transform: translateY(-50%);
+  font-size: 0.46em; font-weight: 600; white-space: nowrap; color: var(--r-main-color);
+}
+.reveal .quadrant .dot.lft b { left: auto; right: 130%; } /* label to the left for right-side dots */
+.reveal .quadrant .dot.muted-dot { background: #94a3b8; box-shadow: 0 0 0 4px color-mix(in srgb, #94a3b8 20%, transparent); }
+
+/* --- horizontal timeline of milestones -------------------------------- */
+.reveal .timeline { position: relative; display: flex; justify-content: space-between; align-items: flex-start; margin: 1.4em 0 0.4em; padding: 0 1%; }
+.reveal .timeline::before { content: ""; position: absolute; left: 3%; right: 3%; top: 6px; height: 2px; background: var(--line); }
+.reveal .milestone { position: relative; flex: 1 1 0; min-width: 0; text-align: center; padding: 0 0.4em; }
+.reveal .milestone .pt {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--r-link-color);
+  margin: 0 auto;
+  box-shadow: 0 0 0 4px var(--r-background-color); /* punches a gap in the line */
+  position: relative; z-index: 1;
+}
+.reveal .milestone .date { font-weight: 800; color: var(--r-link-color); font-size: 0.6em; margin-top: 0.55em; letter-spacing: -0.01em; }
+.reveal .milestone .txt { font-size: 0.52em; color: var(--muted); margin-top: 0.25em; line-height: 1.3; }
+
+/* --- quote examples (list of short quote cards) ----------------------- */
+.reveal .qcard {
+  background: var(--surface);
+  border-left: 3px solid var(--r-link-color);
+  border-radius: 8px;
+  padding: 0.45em 0.7em;
+  margin: 0 0 0.5em;
+  font-style: italic;
+  font-size: 0.66em;
+  line-height: 1.3;
+}
+.reveal .qcard .who { display: block; font-style: normal; font-size: 0.82em; color: var(--muted); margin-top: 0.2em; }
+
 /* --- section divider --------------------------------------------------- */
 .reveal .divider .kicker { font-size: 0.5em; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, #ffffff 75%, transparent); }
 
@@ -505,6 +592,101 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     <div class="bar" style="height:100%"><span class="cap">Q4</span></div>
   </div>
   <p class="muted"><small>No chart library — just divs with a height.</small></p>
+</section>
+
+<!-- 10b. MULTI-LINE CHART ON A TIMELINE (inline SVG) ------------------------>
+<section>
+  <p class="overline">Data · trend</p>
+  <h2>Multi-line timeline</h2>
+  <div class="figure">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Three metrics over 2021 to 2025">
+      <!-- gridlines -->
+      <line class="grid" x1="60" y1="190" x2="600" y2="190"/>
+      <line class="grid" x1="60" y1="130" x2="600" y2="130"/>
+      <line class="grid" x1="60" y1="70"  x2="600" y2="70"/>
+      <!-- axes -->
+      <line class="axis" x1="60" y1="40" x2="60" y2="250"/>
+      <line class="axis" x1="60" y1="250" x2="600" y2="250"/>
+      <!-- series -->
+      <polyline class="series s3" points="60,228 195,206 330,195 465,162 600,129"/>
+      <polyline class="series s2" points="60,173 195,162 330,129 465,136 600,96"/>
+      <polyline class="series s1" points="60,206 195,151 330,140 465,85 600,52"/>
+      <!-- accent series vertices -->
+      <circle class="s1 fill" cx="60"  cy="206" r="4"/>
+      <circle class="s1 fill" cx="195" cy="151" r="4"/>
+      <circle class="s1 fill" cx="330" cy="140" r="4"/>
+      <circle class="s1 fill" cx="465" cy="85"  r="4"/>
+      <circle class="s1 fill" cx="600" cy="52"  r="4"/>
+      <!-- x ticks -->
+      <text class="tick" x="60"  y="272" text-anchor="middle">2021</text>
+      <text class="tick" x="195" y="272" text-anchor="middle">2022</text>
+      <text class="tick" x="330" y="272" text-anchor="middle">2023</text>
+      <text class="tick" x="465" y="272" text-anchor="middle">2024</text>
+      <text class="tick" x="600" y="272" text-anchor="middle">2025</text>
+    </svg>
+  </div>
+  <div class="legend">
+    <span class="key"><span class="sw s1"></span>Revenue</span>
+    <span class="key"><span class="sw s2"></span>Active users</span>
+    <span class="key"><span class="sw s3"></span>Cost</span>
+  </div>
+</section>
+
+<!-- 10c. X/Y QUADRANT (Gartner-style) --------------------------------------->
+<section>
+  <p class="overline">Positioning</p>
+  <h2>X / Y quadrant</h2>
+  <div class="quadrant-wrap">
+    <span class="axis-y">Ability to execute →</span>
+    <div class="quadrant">
+      <span class="q-label tl">Challengers</span>
+      <span class="q-label tr">Leaders</span>
+      <span class="q-label bl">Niche players</span>
+      <span class="q-label br">Visionaries</span>
+      <span class="dot lft" style="left:74%; bottom:78%"><b>Us</b></span>
+      <span class="dot muted-dot" style="left:38%; bottom:64%"><b>Rival A</b></span>
+      <span class="dot muted-dot lft" style="left:80%; bottom:32%"><b>Rival B</b></span>
+      <span class="dot muted-dot" style="left:24%; bottom:22%"><b>Startup</b></span>
+    </div>
+  </div>
+  <p class="axis-x">Completeness of vision →</p>
+</section>
+
+<!-- 10d. TIMELINE OF MILESTONES --------------------------------------------->
+<section>
+  <p class="overline">Roadmap</p>
+  <h2>Milestones</h2>
+  <div class="timeline">
+    <div class="milestone"><div class="pt"></div><div class="date">2019</div><div class="txt">Founded</div></div>
+    <div class="milestone"><div class="pt"></div><div class="date">2021</div><div class="txt">v1.0 shipped</div></div>
+    <div class="milestone"><div class="pt"></div><div class="date">2023</div><div class="txt">Series A</div></div>
+    <div class="milestone"><div class="pt"></div><div class="date">2024</div><div class="txt">100k users</div></div>
+    <div class="milestone"><div class="pt"></div><div class="date">2025</div><div class="txt">Global launch</div></div>
+  </div>
+  <p class="muted"><small>Evenly spaced markers on one line — dates above, detail below.</small></p>
+</section>
+
+<!-- 10e. QUOTES + EXPLANATION ----------------------------------------------->
+<section>
+  <p class="overline">Voice of customer</p>
+  <h2>What people say</h2>
+  <div class="cols">
+    <div>
+      <blockquote class="qcard">“It just works — I sent the file and they opened it offline.”
+        <span class="who">— Priya, product lead</span></blockquote>
+      <blockquote class="qcard">“No more ‘which plugin do I need’ before a talk.”
+        <span class="who">— Marco, developer advocate</span></blockquote>
+      <blockquote class="qcard">“The slide list makes Q&amp;A jumps painless.”
+        <span class="who">— Dana, sales engineer</span></blockquote>
+    </div>
+    <div style="font-size:0.82em;">
+      <h3>The pattern</h3>
+      <p>Real quotes on the <span class="hi">left</span>; your reading of them on the
+         <span class="hi">right</span>.</p>
+      <p class="muted">Three short quotes beat one long testimonial — they show a
+         pattern the explanation can turn into an argument.</p>
+    </div>
+  </div>
 </section>
 
 <!-- 11. CODE ---------------------------------------------------------------->
