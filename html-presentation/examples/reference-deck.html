@@ -465,17 +465,31 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   right: 14px;
 }
 
-/* --- content max-width/height for readability on wide screens --------- */
-/* The .slides container (where actual content lives) gets a sane cap.
-   HUD, controls, progress bar, and slide-number sit outside .slides in the
-   full viewport and are unaffected. */
-.reveal .slides {
-  max-width: 1100px;
-  max-height: 750px;
-}
+/* --- content zoom -------------------------------------------------------- */
+/* Slide content can be zoomed out with the Z key for more breathing room on
+   large monitors. The zoom-toggle.css / zoom-toggle.js assets handle this via
+   the CSS `scale` property on .slides — only slide content shrinks; HUD,
+   controls, progress, and slide-number are siblings and stay full-size. */
 
 @media print {
   .deck-hud { display: none !important; }
+}
+
+</style>
+<style>
+/*
+  Zoom-toggle CSS — three presentation zoom modes toggled by the Z key.
+
+  The JavaScript sets CSS `zoom` on .slides to shrink the content.
+  Since reveal.js centers .slides with transform: translate(-50%, -50%),
+  the zoom shrinks around the visual center naturally.
+
+  Only .slides is affected — HUD, controls, progress, and slide-number are
+  siblings of .slides and remain at their normal size.
+*/
+
+.reveal .slides {
+  transition: zoom 0.3s ease;
 }
 
 </style>
@@ -502,7 +516,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="overline">html-presentation skill</p>
   <h1>Slide types, one file</h1>
   <p class="lead muted">A tour of the layouts you can build — fully offline.</p>
-  <p><small>Press <span class="hi">L</span> for the slide list · arrow keys to move</small></p>
+  <p><small>Press <span class="hi">L</span> for the slide list · <span class="hi">Z</span> to zoom · arrow keys to move</small></p>
   <aside class="notes">Welcome. This deck doubles as a cheat-sheet of slide types.</aside>
 </section>
 
@@ -519,19 +533,19 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 </section>
 
 <!-- 3. SECTION DIVIDER ------------------------------------------------------>
-<section data-background-color="#e8590c" class="divider">
+<section data-background-color="#e8590c" data-transition="fade" class="divider">
   <p class="kicker">Part one</p>
   <h2 style="color:#fff;">Message slides</h2>
   <p style="color:#ffe8d6;">One idea, stated plainly.</p>
 </section>
 
 <!-- 4. CONTENT WITH HIGHLIGHTS ---------------------------------------------->
-<section>
+<section data-transition="fade">
   <p class="overline">Statement</p>
   <h2>Say one thing per slide</h2>
-  <p class="lead">The fastest deck to read is the one with the <span class="hi">fewest words</span>.
+  <p class="lead fragment fade-in">The fastest deck to read is the one with the <span class="hi">fewest words</span>.
      Put the detail in your <span class="hi">voice</span>, not the slide.</p>
-  <p class="muted">Bullets are a prompt for the speaker — not a document for the reader.</p>
+  <p class="muted fragment fade-in">Bullets are a prompt for the speaker — not a document for the reader.</p>
 </section>
 
 <!-- 5. COMPARISON ----------------------------------------------------------->
@@ -559,9 +573,9 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="overline">Structure</p>
   <h2>Card grid</h2>
   <div class="cards">
-    <div class="card"><span class="icon">📦</span><h3>Self-contained</h3><p>One HTML file, no network.</p></div>
-    <div class="card"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present.</p></div>
-    <div class="card"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide is linkable.</p></div>
+    <div class="card fragment fade-up"><span class="icon">📦</span><h3>Self-contained</h3><p>One HTML file, no network.</p></div>
+    <div class="card fragment fade-up"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present.</p></div>
+    <div class="card fragment fade-up"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide is linkable.</p></div>
   </div>
 </section>
 
@@ -570,30 +584,30 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="overline">Process</p>
   <h2>How a deck is built</h2>
   <div class="flow">
-    <div class="step"><span class="t">Write</span>sections</div>
-    <span class="arrow">→</span>
-    <div class="step"><span class="t">Build</span>inline + embed</div>
-    <span class="arrow">→</span>
-    <div class="step"><span class="t">Verify</span>offline check</div>
-    <span class="arrow">→</span>
-    <div class="step"><span class="t">Present</span>one file</div>
+    <div class="step fragment fade-in"><span class="t">Write</span>sections</div>
+    <span class="arrow fragment fade-in">→</span>
+    <div class="step fragment fade-in"><span class="t">Build</span>inline + embed</div>
+    <span class="arrow fragment fade-in">→</span>
+    <div class="step fragment fade-in"><span class="t">Verify</span>offline check</div>
+    <span class="arrow fragment fade-in">→</span>
+    <div class="step fragment fade-in"><span class="t">Present</span>one file</div>
   </div>
 </section>
 
 <!-- 8. STATS / KPI ---------------------------------------------------------->
-<section>
+<section data-transition="fade">
   <p class="overline">By the numbers</p>
   <h2>Lean by default</h2>
   <div class="stats">
-    <div class="stat"><div class="num">1</div><div class="lbl">HTML file</div></div>
-    <div class="stat"><div class="num">0</div><div class="lbl">Network calls</div></div>
-    <div class="stat"><div class="num">~180<span style="font-size:.4em">KB</span></div><div class="lbl">Plain deck</div></div>
+    <div class="stat fragment fade-up"><div class="num">1</div><div class="lbl">HTML file</div></div>
+    <div class="stat fragment fade-up"><div class="num">0</div><div class="lbl">Network calls</div></div>
+    <div class="stat fragment fade-up"><div class="num">~180<span style="font-size:.4em">KB</span></div><div class="lbl">Plain deck</div></div>
   </div>
 </section>
 
 <!-- 9. QUOTE ---------------------------------------------------------------->
-<section>
-  <blockquote class="quote">
+<section data-transition="fade">
+  <blockquote class="quote fragment fade-in">
     “The design disappears so your message stands out.”
     <span class="attr">— the minimal-light design philosophy</span>
   </blockquote>
@@ -746,7 +760,7 @@ python scripts/build_deck.py \
 </section>
 
 <!-- 14. CLOSING ------------------------------------------------------------->
-<section data-background-color="#0a0a0a">
+<section data-background-color="#0a0a0a" data-transition="fade">
   <h2 style="color:#fff;">Thanks</h2>
   <p style="color:#bbb;">Copy any slide above and make it yours.</p>
   <aside class="notes">End on a clear ask or a single takeaway.</aside>
@@ -758,6 +772,7 @@ python scripts/build_deck.py \
   <span class="h"><span class="k">← →</span>nav</span>
   <span class="h"><span class="k">Esc</span>overview</span>
   <span class="h"><span class="k">L</span>slides</span>
+  <span class="h"><span class="k">Z</span>zoom</span>
   <span class="h"><span class="k">F</span>full</span>
   <span class="h"><span class="k">S</span>notes</span>
 </div>
@@ -1985,6 +2000,109 @@ deck.initialize();
     }, true);
 
     build();
+  }
+
+  if (deck.isReady && deck.isReady()) boot();
+  else deck.on("ready", boot);
+})();
+
+</script>
+<script>
+/*
+  Zoom-toggle for the html-presentation skill.
+
+  On large monitors the slide content fills the viewport and can feel "too
+  close". Press  Z  to cycle through three zoom modes that shrink the slide
+  content while keeping the HUD, nav arrows, progress bar, and slide number
+  at their normal size (they live outside .slides).
+
+  Modes:
+    1. "default" — no extra scaling (reveal's native fit-to-viewport)
+    2. "out-1"   — slide content scaled to 85% (more breathing room)
+    3. "out-2"   — slide content scaled to 70% (significant zoom-out)
+
+  Implementation: reveal.js positions .slides with an inline style like
+    transform: translate(-50%, -50%) scale(X)
+  We intercept this after layout and multiply the scale by our zoom factor,
+  keeping the translate intact so centering is preserved.
+
+  The active mode is persisted in sessionStorage so it survives reloads.
+  Self-contained; no network use.
+*/
+(function () {
+  "use strict";
+
+  var MODES = [
+    { name: "default", scale: 1.0 },
+    { name: "out-1",   scale: 0.75 },
+    { name: "out-2",   scale: 0.5 }
+  ];
+  var STORAGE_KEY = "deckZoomMode";
+
+  var deck = window.revealDeck || (typeof Reveal !== "undefined" ? Reveal : null);
+  if (!deck) return;
+
+  function boot() {
+    var revealEl = document.querySelector(".reveal");
+    var slidesEl = revealEl ? revealEl.querySelector(".slides") : null;
+    if (!revealEl || !slidesEl) return;
+
+    // Restore persisted mode or start at default.
+    var stored = sessionStorage.getItem(STORAGE_KEY);
+    var idx = -1;
+    for (var i = 0; i < MODES.length; i++) {
+      if (MODES[i].name === stored) { idx = i; break; }
+    }
+    if (idx < 0) idx = 0;
+
+    function applyZoom() {
+      var mode = MODES[idx];
+      revealEl.setAttribute("data-zoom-mode", mode.name);
+      sessionStorage.setItem(STORAGE_KEY, mode.name);
+
+      if (mode.scale === 1.0) {
+        // Remove our override — let reveal's native transform stand.
+        slidesEl.style.removeProperty("zoom");
+        return;
+      }
+
+      // Use CSS zoom which scales the element from its top-left but since
+      // reveal already centers .slides via translate(-50%,-50%), the visual
+      // center is preserved. CSS zoom doesn't alter the transform property.
+      slidesEl.style.zoom = mode.scale;
+    }
+
+    function cycle() {
+      idx = (idx + 1) % MODES.length;
+      applyZoom();
+    }
+
+    // Initial application.
+    applyZoom();
+
+    // Re-apply after reveal recalculates layout (slide changes, resizes).
+    deck.on("slidechanged", applyZoom);
+    deck.on("resize", applyZoom);
+    deck.on("ready", applyZoom);
+
+    // Keyboard: capture phase so we preempt reveal's own handler.
+    function typing(t) {
+      return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+    }
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "z" && ev.key !== "Z") return;
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (typing(ev.target)) return;
+
+      // Don't cycle if an overlay (slide list) is open.
+      var overlay = document.querySelector(".sl-overlay.sl-open");
+      if (overlay) return;
+
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      cycle();
+    }, true);
   }
 
   if (deck.isReady && deck.isReady()) boot();

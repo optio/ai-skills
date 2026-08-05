@@ -61,6 +61,42 @@ Author with these building blocks. They all render offline; nothing here fetches
 </section>
 ```
 
+**Fragment animation styles** — the default `fragment` simply fades in, but you can
+pick a style by adding a second class. Use these to pace reveals so the audience
+listens instead of reading ahead:
+
+| Class | Effect |
+|---|---|
+| `fragment` | Fade in (default) |
+| `fragment fade-in` | Explicit fade in |
+| `fragment fade-up` | Slide up while fading in |
+| `fragment fade-down` | Slide down while fading in |
+| `fragment fade-left` | Slide in from the right |
+| `fragment fade-right` | Slide in from the left |
+| `fragment fade-in-then-out` | Fade in, then fade out on the next step |
+| `fragment fade-in-then-semi-out` | Fade in, then dim to 50% on the next step |
+| `fragment highlight-red` | Turn text red |
+| `fragment highlight-current-red` | Red only while current |
+| `fragment grow` | Scale up |
+| `fragment shrink` | Scale down |
+| `fragment strike` | Strikethrough |
+
+Apply these to any element — cards, stats, process steps, paragraphs. Group elements
+so they reveal in logical clusters (e.g. each card in a row, each step in a flow).
+
+**Per-slide transitions** — the deck's default transition is set at build time
+(`--transition slide`), but any slide can override it with `data-transition`:
+```html
+<section data-transition="fade">
+  <h2>This slide fades in and out</h2>
+</section>
+```
+Available values: `none`, `fade`, `slide`, `convex`, `concave`, `zoom`. You can also
+set different enter/exit transitions: `data-transition="slide-in fade-out"`.
+
+Use `fade` for section dividers, dark-background slides, quotes, and anywhere a hard
+horizontal slide feels jarring. Keep `slide` (the default) for normal content flow.
+
 **Two columns** — reveal centers content; use the `.cols` helper for side-by-side layout:
 ```html
 <section>
@@ -125,6 +161,10 @@ too much text, not too little. Keep these in mind while authoring:
   number over a wall of text.
 - **Let whitespace breathe.** A title slide with three lines beats one with ten.
 - **Use fragments** to pace reveals so the audience listens instead of reading ahead.
+  Pick a style that suits the content: `fade-up` for cards/stats appearing one by one,
+  `fade-in` for paragraphs, `fade-in-then-semi-out` to dim previous points.
+- **Mix transitions.** Use the default `slide` for normal flow, but switch to `fade`
+  for section dividers, quote slides, and dark-background full-bleeds.
 - **Contrast matters.** On a dark `data-background-color`, set light text colors.
 
 If the user gives you dense source material (a doc, notes, a transcript), your job is to
@@ -205,6 +245,11 @@ available, a screenshot of `file://…/deck.html` is a good automated check.
   with a progress bar and quiet nav arrows (bottom-right). All of it is hidden when
   exporting to PDF.
 - **Navigate:** arrow keys or swipe · `Esc` slide overview · `F` fullscreen · `B` blackout.
+- **Zoom:** press `Z` to cycle through three zoom modes — *default* (reveal's
+  native fit-to-viewport), *out-1* (85% scale, more breathing room), and *out-2*
+  (70% scale, significant zoom-out). Only the slide content shrinks; the HUD,
+  nav arrows, progress bar, and slide number stay full-size. The mode persists
+  for the session.
 - **Jump to a slide:** press `L` for a searchable-style slide list — every slide with the
   current one highlighted; `↑`/`↓` move the selection, `Enter` jumps, `Esc` closes. This
   is built into every deck automatically (no setup).

@@ -17,7 +17,7 @@
   <p class="overline">html-presentation skill</p>
   <h1>Slide types, one file</h1>
   <p class="lead muted">A tour of the layouts you can build — fully offline.</p>
-  <p><small>Press <span class="hi">L</span> for the slide list · arrow keys to move</small></p>
+  <p><small>Press <span class="hi">L</span> for the slide list · <span class="hi">Z</span> to zoom · arrow keys to move</small></p>
   <aside class="notes">Welcome. This deck doubles as a cheat-sheet of slide types.</aside>
 </section>
 
@@ -34,19 +34,19 @@
 </section>
 
 <!-- 3. SECTION DIVIDER ------------------------------------------------------>
-<section data-background-color="#e8590c" class="divider">
+<section data-background-color="#e8590c" data-transition="fade" class="divider">
   <p class="kicker">Part one</p>
   <h2 style="color:#fff;">Message slides</h2>
   <p style="color:#ffe8d6;">One idea, stated plainly.</p>
 </section>
 
 <!-- 4. CONTENT WITH HIGHLIGHTS ---------------------------------------------->
-<section>
+<section data-transition="fade">
   <p class="overline">Statement</p>
   <h2>Say one thing per slide</h2>
-  <p class="lead">The fastest deck to read is the one with the <span class="hi">fewest words</span>.
+  <p class="lead fragment fade-in">The fastest deck to read is the one with the <span class="hi">fewest words</span>.
      Put the detail in your <span class="hi">voice</span>, not the slide.</p>
-  <p class="muted">Bullets are a prompt for the speaker — not a document for the reader.</p>
+  <p class="muted fragment fade-in">Bullets are a prompt for the speaker — not a document for the reader.</p>
 </section>
 
 <!-- 5. COMPARISON ----------------------------------------------------------->
@@ -74,9 +74,9 @@
   <p class="overline">Structure</p>
   <h2>Card grid</h2>
   <div class="cards">
-    <div class="card"><span class="icon">📦</span><h3>Self-contained</h3><p>One HTML file, no network.</p></div>
-    <div class="card"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present.</p></div>
-    <div class="card"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide is linkable.</p></div>
+    <div class="card fragment fade-up"><span class="icon">📦</span><h3>Self-contained</h3><p>One HTML file, no network.</p></div>
+    <div class="card fragment fade-up"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present.</p></div>
+    <div class="card fragment fade-up"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide is linkable.</p></div>
   </div>
 </section>
 
@@ -85,30 +85,30 @@
   <p class="overline">Process</p>
   <h2>How a deck is built</h2>
   <div class="flow">
-    <div class="step"><span class="t">Write</span>sections</div>
-    <span class="arrow">→</span>
-    <div class="step"><span class="t">Build</span>inline + embed</div>
-    <span class="arrow">→</span>
-    <div class="step"><span class="t">Verify</span>offline check</div>
-    <span class="arrow">→</span>
-    <div class="step"><span class="t">Present</span>one file</div>
+    <div class="step fragment fade-in"><span class="t">Write</span>sections</div>
+    <span class="arrow fragment fade-in">→</span>
+    <div class="step fragment fade-in"><span class="t">Build</span>inline + embed</div>
+    <span class="arrow fragment fade-in">→</span>
+    <div class="step fragment fade-in"><span class="t">Verify</span>offline check</div>
+    <span class="arrow fragment fade-in">→</span>
+    <div class="step fragment fade-in"><span class="t">Present</span>one file</div>
   </div>
 </section>
 
 <!-- 8. STATS / KPI ---------------------------------------------------------->
-<section>
+<section data-transition="fade">
   <p class="overline">By the numbers</p>
   <h2>Lean by default</h2>
   <div class="stats">
-    <div class="stat"><div class="num">1</div><div class="lbl">HTML file</div></div>
-    <div class="stat"><div class="num">0</div><div class="lbl">Network calls</div></div>
-    <div class="stat"><div class="num">~180<span style="font-size:.4em">KB</span></div><div class="lbl">Plain deck</div></div>
+    <div class="stat fragment fade-up"><div class="num">1</div><div class="lbl">HTML file</div></div>
+    <div class="stat fragment fade-up"><div class="num">0</div><div class="lbl">Network calls</div></div>
+    <div class="stat fragment fade-up"><div class="num">~180<span style="font-size:.4em">KB</span></div><div class="lbl">Plain deck</div></div>
   </div>
 </section>
 
 <!-- 9. QUOTE ---------------------------------------------------------------->
-<section>
-  <blockquote class="quote">
+<section data-transition="fade">
+  <blockquote class="quote fragment fade-in">
     “The design disappears so your message stands out.”
     <span class="attr">— the minimal-light design philosophy</span>
   </blockquote>
@@ -261,7 +261,7 @@ python scripts/build_deck.py \
 </section>
 
 <!-- 14. CLOSING ------------------------------------------------------------->
-<section data-background-color="#0a0a0a">
+<section data-background-color="#0a0a0a" data-transition="fade">
   <h2 style="color:#fff;">Thanks</h2>
   <p style="color:#bbb;">Copy any slide above and make it yours.</p>
   <aside class="notes">End on a clear ask or a single takeaway.</aside>

@@ -54,14 +54,11 @@
   right: 14px;
 }
 
-/* --- content max-width/height for readability on wide screens --------- */
-/* The .slides container (where actual content lives) gets a sane cap.
-   HUD, controls, progress bar, and slide-number sit outside .slides in the
-   full viewport and are unaffected. */
-.reveal .slides {
-  max-width: 1100px;
-  max-height: 750px;
-}
+/* --- content zoom -------------------------------------------------------- */
+/* Slide content can be zoomed out with the Z key for more breathing room on
+   large monitors. The zoom-toggle.css / zoom-toggle.js assets handle this via
+   the CSS `scale` property on .slides — only slide content shrinks; HUD,
+   controls, progress, and slide-number are siblings and stay full-size. */
 
 @media print {
   .deck-hud { display: none !important; }

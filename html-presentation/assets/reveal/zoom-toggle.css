@@ -1,0 +1,14 @@
+/*
+  Zoom-toggle CSS — three presentation zoom modes toggled by the Z key.
+
+  The JavaScript sets CSS `zoom` on .slides to shrink the content.
+  Since reveal.js centers .slides with transform: translate(-50%, -50%),
+  the zoom shrinks around the visual center naturally.
+
+  Only .slides is affected — HUD, controls, progress, and slide-number are
+  siblings of .slides and remain at their normal size.
+*/
+
+.reveal .slides {
+  transition: zoom 0.3s ease;
+}

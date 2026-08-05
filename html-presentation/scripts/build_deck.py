@@ -224,6 +224,9 @@ PAGE = """<!doctype html>
 <style>
 {hud_css}
 </style>
+<style>
+{zoom_toggle_css}
+</style>
 </head>
 <body>
 <div class="reveal">
@@ -236,6 +239,7 @@ PAGE = """<!doctype html>
   <span class="h"><span class="k">← →</span>nav</span>
   <span class="h"><span class="k">Esc</span>overview</span>
   <span class="h"><span class="k">L</span>slides</span>
+  <span class="h"><span class="k">Z</span>zoom</span>
   <span class="h"><span class="k">F</span>full</span>
   <span class="h"><span class="k">S</span>notes</span>
 </div>
@@ -260,6 +264,9 @@ deck.initialize();
 </script>
 <script>
 {slide_list_js}
+</script>
+<script>
+{zoom_toggle_js}
 </script>
 </body>
 </html>
@@ -304,6 +311,8 @@ def build(args) -> None:
     slide_list_js = (REVEAL / "slide-list.js").read_text(encoding="utf-8")
     layouts_css = (REVEAL / "layouts.css").read_text(encoding="utf-8")
     hud_css = (REVEAL / "hud.css").read_text(encoding="utf-8")
+    zoom_toggle_css = (REVEAL / "zoom-toggle.css").read_text(encoding="utf-8")
+    zoom_toggle_js = (REVEAL / "zoom-toggle.js").read_text(encoding="utf-8")
 
     plugins = []
     plugin_scripts = []
@@ -345,9 +354,11 @@ def build(args) -> None:
         slide_list_css=slide_list_css,
         layouts_css=layouts_css,
         hud_css=hud_css,
+        zoom_toggle_css=zoom_toggle_css,
         slides=slides,
         reveal_js=reveal_js,
         slide_list_js=slide_list_js,
+        zoom_toggle_js=zoom_toggle_js,
         plugin_js_block="\n".join(plugin_scripts),
         slide_number=json.dumps(args.slide_number),
         transition=args.transition,
