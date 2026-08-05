@@ -1,11 +1,8 @@
 # ai-skills
 
-A collection of [Claude](https://claude.com) **skills** — self-contained packages of
-instructions and tooling that teach Claude how to do a specific kind of task well.
+A collection of Agent **skills** — self-contained packages of instructions and tooling that teach an Agent how to do a specific kind of task well.
 
-Each skill lives in its own top-level directory and is fully independent, so this repo
-can grow to hold many skills side by side. A skill is just a folder with a `SKILL.md`
-(YAML frontmatter + instructions) plus any scripts, assets, and templates it needs.
+Each skill lives in its own top-level directory and is fully independent, so this repo can grow to hold many skills side by side. A skill is just a folder with a `SKILL.md` (YAML frontmatter + instructions) plus any scripts, assets, and templates it needs.
 
 ## Skills
 
@@ -28,7 +25,4 @@ ai-skills/
 
 ## Adding a skill
 
-Create a new top-level directory and give it a `SKILL.md`. The
-[`skill-creator`](https://code.claude.com/docs) workflow is a good way to draft,
-test, and refine one. Keep each skill's assets inside its own directory so skills
-stay independent and portable.
+Create a new top-level directory and give it a `SKILL.md`. Claude's [`skill-creator`](https://code.claude.com/docs) workflow is a good way to draft, test, and refine one, but this repo is not limited to Claude only. Keep each skill's assets inside its own directory so skills stay independent and portable.
