@@ -28,6 +28,17 @@ The workflow is always the same:
 You do not hand-write the `<html>`/`<head>` boilerplate or manage assets — the build
 script does that. Your job is authoring good slides and choosing sensible options.
 
+## Important — chunked file writing
+
+Slide files are often long. When creating or editing them, **never write more than 50
+lines in a single `fs_write` call**. Instead:
+
+1. Use `fs_write` for the first ≤ 50 lines of the file.
+2. Use `fs_append` for each subsequent chunk of ≤ 50 lines until the file is complete.
+
+For edits to an existing file, prefer multiple small `str_replace` calls over one large
+replacement. This prevents output-truncation errors that break the tool call entirely.
+
 ## Step 1 — Write the slide content
 
 Create an HTML fragment file (e.g. `slides.html`) containing only the slides. Each
@@ -90,6 +101,9 @@ then continues Right. Great for optional/appendix detail that shouldn't interrup
   <section><h3>Detail</h3></section>
 </section>
 ```
+When source material contains a deep-dive on a topic (lengthy explanation, extra data,
+worked examples), use vertical slides to house that depth beneath the main point. This
+keeps the top-level narrative tight while making the detail accessible on demand.
 
 **Speaker notes** — visible only in the speaker view, hidden from the audience:
 ```html

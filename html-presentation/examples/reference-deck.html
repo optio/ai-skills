@@ -279,12 +279,14 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   margin-top: 0.5em;
 }
 
-/* --- comparison (bad vs good) ----------------------------------------- */
+/* --- comparison (before vs after) ------------------------------------- */
 .reveal .cmp { display: flex; gap: 1.2em; text-align: left; }
-.reveal .cmp > div { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 0.8em 1em; border: 1px solid var(--line); }
-.reveal .cmp h3 { margin-top: 0; font-size: 0.95em; }
-.reveal .cmp .bad { border-color: color-mix(in srgb, #e5484d 55%, transparent); background: color-mix(in srgb, #e5484d 12%, transparent); }
-.reveal .cmp .good { border-color: color-mix(in srgb, #30a46c 55%, transparent); background: color-mix(in srgb, #30a46c 12%, transparent); }
+.reveal .cmp > div { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 1.1em 1.2em; border: 2px solid var(--line); }
+.reveal .cmp h3 { margin-top: 0; font-size: 0.6em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.reveal .cmp p { font-size: 0.72em; line-height: 1.4; color: var(--r-main-color); }
+.reveal .cmp .bad { border-color: var(--line); background: var(--surface); }
+.reveal .cmp .good { border-color: var(--r-link-color); background: color-mix(in srgb, var(--r-link-color) 4%, transparent); }
+.reveal .cmp .good h3 { color: var(--r-link-color); }
 
 /* --- flow / process ---------------------------------------------------- */
 .reveal .flow { display: flex; align-items: center; justify-content: center; gap: 0.55em; flex-wrap: wrap; }
@@ -453,6 +455,25 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 /* Thin progress bar tinted with the theme accent. */
 .reveal .progress { height: 3px; color: var(--r-link-color); }
 
+/* --- slide number: subtle grey, no background ------------------------- */
+.reveal .slide-number {
+  background: none;
+  color: #999;
+  font-size: 11px;
+  padding: 0;
+  bottom: 12px;
+  right: 14px;
+}
+
+/* --- content max-width/height for readability on wide screens --------- */
+/* The .slides container (where actual content lives) gets a sane cap.
+   HUD, controls, progress bar, and slide-number sit outside .slides in the
+   full viewport and are unaffected. */
+.reveal .slides {
+  max-width: 1100px;
+  max-height: 750px;
+}
+
 @media print {
   .deck-hud { display: none !important; }
 }
@@ -467,8 +488,9 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 
   It demonstrates the common slide TYPES you can build, using the layout helper
   classes the skill inlines automatically (.overline, .cols, .cards, .stats,
-  .cmp, .flow, .toc, .quote, .chart, .hi, .muted). Use it as a menu: copy a
-  section, swap in your content.
+  .cmp, .flow, .toc, .quote, .qcard, .chart, plus inline-SVG .figure charts, the
+  Gartner .quadrant, and the .timeline). Use it as a menu: copy a section, swap
+  in your content.
 
   Build:
     python scripts/build_deck.py --content examples/reference.html \
@@ -514,24 +536,20 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 
 <!-- 5. COMPARISON ----------------------------------------------------------->
 <section>
-  <p class="overline">Before / after</p>
-  <h2>Comparison</h2>
+  <p class="overline">Comparison</p>
+  <h2>Before vs After</h2>
   <div class="cmp">
     <div class="bad">
-      <h3>❌ Wall of text</h3>
-      <ul>
-        <li>Six dense bullets</li>
-        <li>Full sentences</li>
-        <li>Read, don't listen</li>
-      </ul>
+      <h3>Before</h3>
+      <p>Dense paragraphs with no visual breaks or structure.</p>
+      <p>All information at the same level of emphasis.</p>
+      <p>Readers struggle to find key takeaways quickly.</p>
     </div>
     <div class="good">
-      <h3>✅ One idea</h3>
-      <ul>
-        <li>Short phrases</li>
-        <li>Room to breathe</li>
-        <li>Eyes back on you</li>
-      </ul>
+      <h3>After</h3>
+      <p>Clear <span class="hi">hierarchy</span> with headings, spacing, and emphasis.</p>
+      <p>Key points are visually distinct and scannable.</p>
+      <p>Readers grasp the message in seconds.</p>
     </div>
   </div>
 </section>
@@ -738,6 +756,7 @@ python scripts/build_deck.py \
 <div class="deck-hud" aria-hidden="true">
   <span class="h"><span class="k">Space</span>next</span>
   <span class="h"><span class="k">← →</span>nav</span>
+  <span class="h"><span class="k">Esc</span>overview</span>
   <span class="h"><span class="k">L</span>slides</span>
   <span class="h"><span class="k">F</span>full</span>
   <span class="h"><span class="k">S</span>notes</span>

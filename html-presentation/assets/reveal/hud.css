@@ -44,6 +44,25 @@
 /* Thin progress bar tinted with the theme accent. */
 .reveal .progress { height: 3px; color: var(--r-link-color); }
 
+/* --- slide number: subtle grey, no background ------------------------- */
+.reveal .slide-number {
+  background: none;
+  color: #999;
+  font-size: 11px;
+  padding: 0;
+  bottom: 12px;
+  right: 14px;
+}
+
+/* --- content max-width/height for readability on wide screens --------- */
+/* The .slides container (where actual content lives) gets a sane cap.
+   HUD, controls, progress bar, and slide-number sit outside .slides in the
+   full viewport and are unaffected. */
+.reveal .slides {
+  max-width: 1100px;
+  max-height: 750px;
+}
+
 @media print {
   .deck-hud { display: none !important; }
 }

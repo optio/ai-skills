@@ -234,6 +234,7 @@ PAGE = """<!doctype html>
 <div class="deck-hud" aria-hidden="true">
   <span class="h"><span class="k">Space</span>next</span>
   <span class="h"><span class="k">← →</span>nav</span>
+  <span class="h"><span class="k">Esc</span>overview</span>
   <span class="h"><span class="k">L</span>slides</span>
   <span class="h"><span class="k">F</span>full</span>
   <span class="h"><span class="k">S</span>notes</span>

@@ -66,12 +66,14 @@
   margin-top: 0.5em;
 }
 
-/* --- comparison (bad vs good) ----------------------------------------- */
+/* --- comparison (before vs after) ------------------------------------- */
 .reveal .cmp { display: flex; gap: 1.2em; text-align: left; }
-.reveal .cmp > div { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 0.8em 1em; border: 1px solid var(--line); }
-.reveal .cmp h3 { margin-top: 0; font-size: 0.95em; }
-.reveal .cmp .bad { border-color: color-mix(in srgb, #e5484d 55%, transparent); background: color-mix(in srgb, #e5484d 12%, transparent); }
-.reveal .cmp .good { border-color: color-mix(in srgb, #30a46c 55%, transparent); background: color-mix(in srgb, #30a46c 12%, transparent); }
+.reveal .cmp > div { flex: 1 1 0; min-width: 0; border-radius: 14px; padding: 1.1em 1.2em; border: 2px solid var(--line); }
+.reveal .cmp h3 { margin-top: 0; font-size: 0.6em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.reveal .cmp p { font-size: 0.72em; line-height: 1.4; color: var(--r-main-color); }
+.reveal .cmp .bad { border-color: var(--line); background: var(--surface); }
+.reveal .cmp .good { border-color: var(--r-link-color); background: color-mix(in srgb, var(--r-link-color) 4%, transparent); }
+.reveal .cmp .good h3 { color: var(--r-link-color); }
 
 /* --- flow / process ---------------------------------------------------- */
 .reveal .flow { display: flex; align-items: center; justify-content: center; gap: 0.55em; flex-wrap: wrap; }
