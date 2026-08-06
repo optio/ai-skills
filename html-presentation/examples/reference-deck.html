@@ -253,8 +253,13 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 .reveal .card {
   flex: 1 1 0;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
+  /* Icon + title share the first row (auto + 1fr); the text spans both
+     columns on the row below. */
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.5em;
+  row-gap: 0.55em;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -265,21 +270,19 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   line-height: 1.5;
 }
 .reveal .card .icon {
-  font-size: 1.5em;
+  font-size: 1.4em;
   line-height: 1;
-  display: block;
-  margin-bottom: 0.55em;
 }
 .reveal .card h3 {
-  margin: 0 0 0.4em;
+  margin: 0;
   font-size: 1.1em;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--r-main-color);
 }
-.reveal .card p { margin: 0; color: var(--muted); }
-.reveal .card p + p { margin-top: 0.55em; }
+.reveal .card p { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+.reveal .card p + p { margin-top: 0; }
 
 /* --- stat / KPI row ---------------------------------------------------- */
 .reveal .stats { display: flex; gap: 1.6em; justify-content: center; text-align: center; }
