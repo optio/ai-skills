@@ -62,8 +62,7 @@ Author with these building blocks. They all render offline; nothing here fetches
 ```
 
 **Fragment animation styles** — the default `fragment` simply fades in, but you can
-pick a style by adding a second class. Use these to pace reveals so the audience
-listens instead of reading ahead:
+pick a style by adding a second class:
 
 | Class | Effect |
 |---|---|
@@ -81,8 +80,15 @@ listens instead of reading ahead:
 | `fragment shrink` | Scale down |
 | `fragment strike` | Strikethrough |
 
-Apply these to any element — cards, stats, process steps, paragraphs. Group elements
-so they reveal in logical clusters (e.g. each card in a row, each step in a flow).
+**Use reveals sparingly.** Fragments are the exception, not the default. Most slides
+should render all at once — a card grid, a stats row, or a flow reads fine fully
+visible, and staged reveals on every slide quickly feel gimmicky and slow the talk
+down. Reserve fragments for the **end of the deck**, where progressively revealing
+*conclusions* and *recommendations* one at a time genuinely helps the audience focus
+on each point as the presenter lands it. Elsewhere, leave content static unless there's
+a specific reason to withhold something (e.g. a punchline, a before/after reveal). When
+you do use them, keep the effect subtle — a plain `fragment` or `fade-in` — and group
+elements so they reveal in logical clusters rather than one tiny piece at a time.
 
 **Per-slide transitions** — the deck's default transition is set at build time
 (`--transition slide`), but any slide can override it with `data-transition`:
@@ -160,9 +166,10 @@ too much text, not too little. Keep these in mind while authoring:
 - **~6 bullets max**, ~6 words each is a good ceiling. Prefer a diagram or one bold
   number over a wall of text.
 - **Let whitespace breathe.** A title slide with three lines beats one with ten.
-- **Use fragments** to pace reveals so the audience listens instead of reading ahead.
-  Pick a style that suits the content: `fade-up` for cards/stats appearing one by one,
-  `fade-in` for paragraphs, `fade-in-then-semi-out` to dim previous points.
+- **Use fragments sparingly, mostly at the end.** Let most slides render all at once;
+  save staged reveals for the closing conclusions/recommendations, where revealing each
+  point as you land it helps the audience focus. Keep the effect subtle (`fragment` or
+  `fade-in`) — reveals on every slide feel gimmicky and slow the talk down.
 - **Mix transitions.** Use the default `slide` for normal flow, but switch to `fade`
   for section dividers, quote slides, and dark-background full-bleeds.
 - **Contrast matters.** On a dark `data-background-color`, set light text colors.

@@ -44,9 +44,9 @@
 <section data-transition="fade">
   <p class="overline">Statement</p>
   <h2>Say one thing per slide</h2>
-  <p class="lead fragment fade-in">The fastest deck to read is the one with the <span class="hi">fewest words</span>.
+  <p class="lead">The fastest deck to read is the one with the <span class="hi">fewest words</span>.
      Put the detail in your <span class="hi">voice</span>, not the slide.</p>
-  <p class="muted fragment fade-in">Bullets are a prompt for the speaker — not a document for the reader.</p>
+  <p class="muted">Bullets are a prompt for the speaker — not a document for the reader.</p>
 </section>
 
 <!-- 5. COMPARISON ----------------------------------------------------------->
@@ -74,9 +74,9 @@
   <p class="overline">Structure</p>
   <h2>Card grid</h2>
   <div class="cards">
-    <div class="card fragment fade-up"><span class="icon">📦</span><h3>Self-contained</h3><p>One HTML file, no network.</p></div>
-    <div class="card fragment fade-up"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present.</p></div>
-    <div class="card fragment fade-up"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide is linkable.</p></div>
+    <div class="card"><span class="icon">📦</span><h3>Self-contained</h3><p>One HTML file, no network.</p></div>
+    <div class="card"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present.</p></div>
+    <div class="card"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide is linkable.</p></div>
   </div>
 </section>
 
@@ -85,13 +85,13 @@
   <p class="overline">Process</p>
   <h2>How a deck is built</h2>
   <div class="flow">
-    <div class="step fragment fade-in"><span class="t">Write</span>sections</div>
-    <span class="arrow fragment fade-in">→</span>
-    <div class="step fragment fade-in"><span class="t">Build</span>inline + embed</div>
-    <span class="arrow fragment fade-in">→</span>
-    <div class="step fragment fade-in"><span class="t">Verify</span>offline check</div>
-    <span class="arrow fragment fade-in">→</span>
-    <div class="step fragment fade-in"><span class="t">Present</span>one file</div>
+    <div class="step"><span class="t">Write</span>sections</div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="t">Build</span>inline + embed</div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="t">Verify</span>offline check</div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="t">Present</span>one file</div>
   </div>
 </section>
 
@@ -100,15 +100,15 @@
   <p class="overline">By the numbers</p>
   <h2>Lean by default</h2>
   <div class="stats">
-    <div class="stat fragment fade-up"><div class="num">1</div><div class="lbl">HTML file</div></div>
-    <div class="stat fragment fade-up"><div class="num">0</div><div class="lbl">Network calls</div></div>
-    <div class="stat fragment fade-up"><div class="num">~180<span style="font-size:.4em">KB</span></div><div class="lbl">Plain deck</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">HTML file</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">Network calls</div></div>
+    <div class="stat"><div class="num">~180<span style="font-size:.4em">KB</span></div><div class="lbl">Plain deck</div></div>
   </div>
 </section>
 
 <!-- 9. QUOTE ---------------------------------------------------------------->
 <section data-transition="fade">
-  <blockquote class="quote fragment fade-in">
+  <blockquote class="quote">
     “The design disappears so your message stands out.”
     <span class="attr">— the minimal-light design philosophy</span>
   </blockquote>
@@ -260,7 +260,26 @@ python scripts/build_deck.py \
   </section>
 </section>
 
-<!-- 14. CLOSING ------------------------------------------------------------->
+<!-- 14. CONCLUSIONS / RECOMMENDATIONS (the one good place for reveals) ------->
+<!--
+  This is where staged reveals earn their keep: near the end, revealing each
+  conclusion or recommendation one at a time lets the audience sit with each
+  point as the presenter lands it. Note the rest of the deck above has NO
+  fragments — keep reveals rare and save them for slides like this one.
+-->
+<section data-transition="fade">
+  <p class="overline">Recommendations</p>
+  <h2>What to do next</h2>
+  <ul>
+    <li class="fragment">Distill source material — don't paste the prose.</li>
+    <li class="fragment">One idea per slide; let whitespace breathe.</li>
+    <li class="fragment">Keep most slides static — reveals only where they pay off.</li>
+    <li class="fragment">Build once, verify it's fully self-contained, present anywhere.</li>
+  </ul>
+  <aside class="notes">Reveal each recommendation as you speak to it.</aside>
+</section>
+
+<!-- 15. CLOSING ------------------------------------------------------------->
 <section data-background-color="#0a0a0a" data-transition="fade">
   <h2 style="color:#fff;">Thanks</h2>
   <p style="color:#bbb;">Copy any slide above and make it yours.</p>
