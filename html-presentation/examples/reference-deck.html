@@ -249,18 +249,37 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 .reveal .cols.center { align-items: center; }
 
 /* --- card grid --------------------------------------------------------- */
-.reveal .cards { display: flex; gap: 1em; align-items: stretch; text-align: left; }
+.reveal .cards { display: flex; gap: 0.8em; align-items: stretch; text-align: left; }
 .reveal .card {
   flex: 1 1 0;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 0.8em 0.95em;
+  border-radius: 12px;
+  padding: 0.95em 1.05em 1em;
+  /* Set a smaller baseline than the slide so real content fits and the card
+     reads as a compact unit, not a full-size text block. */
+  font-size: 0.5em;
+  line-height: 1.5;
 }
-.reveal .card .icon { font-size: 1.7em; line-height: 1; display: block; margin-bottom: 0.25em; }
-.reveal .card h3 { margin: 0 0 0.25em; font-size: 1em; }
-.reveal .card p { margin: 0; font-size: 0.82em; color: var(--muted); }
+.reveal .card .icon {
+  font-size: 1.5em;
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.55em;
+}
+.reveal .card h3 {
+  margin: 0 0 0.4em;
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--r-main-color);
+}
+.reveal .card p { margin: 0; color: var(--muted); }
+.reveal .card p + p { margin-top: 0.55em; }
 
 /* --- stat / KPI row ---------------------------------------------------- */
 .reveal .stats { display: flex; gap: 1.6em; justify-content: center; text-align: center; }
@@ -573,9 +592,9 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="overline">Structure</p>
   <h2>Card grid</h2>
   <div class="cards">
-    <div class="card"><span class="icon">📦</span><h3>Self-contained</h3><p>One HTML file, no network.</p></div>
-    <div class="card"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present.</p></div>
-    <div class="card"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide is linkable.</p></div>
+    <div class="card"><span class="icon">📦</span><h3>Self-contained</h3><p>Engine, theme, fonts, and images inline in one HTML file — nothing loads from the network.</p></div>
+    <div class="card"><span class="icon">⚡</span><h3>No build step</h3><p>Double-click to present. No bundler, no server, no plugins to install before a talk.</p></div>
+    <div class="card"><span class="icon">🎯</span><h3>Deep links</h3><p>Every slide has a stable URL, so you can bookmark or share a link that opens on the exact slide.</p></div>
   </div>
 </section>
 
