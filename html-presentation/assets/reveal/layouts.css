@@ -36,18 +36,40 @@
 .reveal .cols.center { align-items: center; }
 
 /* --- card grid --------------------------------------------------------- */
-.reveal .cards { display: flex; gap: 1em; align-items: stretch; text-align: left; }
+.reveal .cards { display: flex; gap: 0.8em; align-items: stretch; text-align: left; }
 .reveal .card {
   flex: 1 1 0;
   min-width: 0;
+  /* Icon + title share the first row (auto + 1fr); the text spans both
+     columns on the row below. */
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.5em;
+  row-gap: 0.55em;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 0.8em 0.95em;
+  border-radius: 12px;
+  padding: 0.95em 1.05em 1em;
+  /* Set a smaller baseline than the slide so real content fits and the card
+     reads as a compact unit, not a full-size text block. */
+  font-size: 0.5em;
+  line-height: 1.5;
 }
-.reveal .card .icon { font-size: 1.7em; line-height: 1; display: block; margin-bottom: 0.25em; }
-.reveal .card h3 { margin: 0 0 0.25em; font-size: 1em; }
-.reveal .card p { margin: 0; font-size: 0.82em; color: var(--muted); }
+.reveal .card .icon {
+  font-size: 1.4em;
+  line-height: 1;
+}
+.reveal .card h3 {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--r-main-color);
+}
+.reveal .card p { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+.reveal .card p + p { margin-top: 0; }
 
 /* --- stat / KPI row ---------------------------------------------------- */
 .reveal .stats { display: flex; gap: 1.6em; justify-content: center; text-align: center; }
