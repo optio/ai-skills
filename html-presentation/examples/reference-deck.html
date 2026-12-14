@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Reference deck</title>
+<title>Slide types, one file</title>
 <style>
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,main,menu,nav,output,ruby,section,summary,time,mark,audio,video{font-size:100%;font:inherit;vertical-align:baseline;border:0;margin:0;padding:0}article,aside,details,figcaption,figure,footer,header,hgroup,main,menu,nav,section{display:block}
 
@@ -418,11 +418,12 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   background: var(--surface);
   border-left: 3px solid var(--r-link-color);
   border-radius: 8px;
-  padding: 0.45em 0.7em;
-  margin: 0 0 0.5em;
+  padding: 0.35em 0.6em;
+  margin: 0 0 0.4em;
   font-style: italic;
-  font-size: 0.66em;
+  font-size: 0.48em;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 .reveal .qcard .who { display: block; font-style: normal; font-size: 0.82em; color: var(--muted); margin-top: 0.2em; }
 
@@ -2059,8 +2060,8 @@ deck.initialize();
 
   Modes:
     1. "default" — no extra scaling (reveal's native fit-to-viewport)
-    2. "out-1"   — slide content scaled to 85% (more breathing room)
-    3. "out-2"   — slide content scaled to 70% (significant zoom-out)
+    2. "out-1"   — slide content scaled to 75% (the level used on page load)
+    3. "out-2"   — slide content scaled to 50% (significant zoom-out)
 
   Implementation: reveal.js positions .slides with an inline style like
     transform: translate(-50%, -50%) scale(X)
@@ -2094,7 +2095,7 @@ deck.initialize();
     for (var i = 0; i < MODES.length; i++) {
       if (MODES[i].name === stored) { idx = i; break; }
     }
-    if (idx < 0) idx = 0;
+    if (idx < 0) idx = 1; // first load: start at the middle zoom level (out-1)
 
     function applyZoom() {
       var mode = MODES[idx];
