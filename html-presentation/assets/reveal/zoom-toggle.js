@@ -8,8 +8,8 @@
 
   Modes:
     1. "default" — no extra scaling (reveal's native fit-to-viewport)
-    2. "out-1"   — slide content scaled to 85% (more breathing room)
-    3. "out-2"   — slide content scaled to 70% (significant zoom-out)
+    2. "out-1"   — slide content scaled to 75% (the level used on page load)
+    3. "out-2"   — slide content scaled to 50% (significant zoom-out)
 
   Implementation: reveal.js positions .slides with an inline style like
     transform: translate(-50%, -50%) scale(X)
@@ -43,7 +43,7 @@
     for (var i = 0; i < MODES.length; i++) {
       if (MODES[i].name === stored) { idx = i; break; }
     }
-    if (idx < 0) idx = 0;
+    if (idx < 0) idx = 1; // first load: start at the middle zoom level (out-1)
 
     function applyZoom() {
       var mode = MODES[idx];

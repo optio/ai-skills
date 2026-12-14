@@ -253,8 +253,8 @@ available, a screenshot of `file://…/deck.html` is a good automated check.
   exporting to PDF.
 - **Navigate:** arrow keys or swipe · `Esc` slide overview · `F` fullscreen · `B` blackout.
 - **Zoom:** press `Z` to cycle through three zoom modes — *default* (reveal's
-  native fit-to-viewport), *out-1* (85% scale, more breathing room), and *out-2*
-  (70% scale, significant zoom-out). Only the slide content shrinks; the HUD,
+  native fit-to-viewport), *out-1* (75% scale, more breathing room; the level a deck opens at), and *out-2*
+  (50% scale, significant zoom-out). Only the slide content shrinks; the HUD,
   nav arrows, progress bar, and slide number stay full-size. The mode persists
   for the session.
 - **Jump to a slide:** press `L` for a searchable-style slide list — every slide with the
